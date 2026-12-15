@@ -56,8 +56,8 @@ export function useAttachmentMenu(
 
 	function getSystemMessageTooltip(): string {
 		return !page.params.id
-			? 'Add custom system message for a new conversation'
-			: 'Inject custom system message at the beginning of the conversation';
+			? '为新对话添加自定义系统提示词'
+			: '在对话开头插入自定义系统提示词';
 	}
 
 	return {

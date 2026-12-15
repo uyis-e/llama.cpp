@@ -87,7 +87,7 @@ class SettingsStore {
 
 	/**
 	 * Reset all parameters to their default values (from props)
-	 * This is used by the "Reset to Default" functionality
+	 * This is used by the "恢复默认值" functionality
 	 * Prioritizes Server defaults from /props, falls back to UI defaults
 	 */
 	forceSyncWithServerDefaults(): void {
@@ -209,7 +209,7 @@ class SettingsStore {
 		// Apply theme for immediate visual feedback
 		setMode(this.config[SETTINGS_KEYS.THEME] as ColorMode);
 
-		console.log('Settings imported successfully');
+		console.log('设置已成功导入');
 	}
 
 	/**
@@ -312,7 +312,7 @@ class SettingsStore {
 
 		// UI settings are the admin's defaults for new users: applied once on
 		// the first visit, never on later loads, so the user's config can
-		// diverge. "Reset to Default" is the explicit way back to the baseline.
+		// diverge. "恢复默认值" is the explicit way back to the baseline.
 		// A first visit config carries factory values only, so a key that
 		// already diverges here was set by the user before the baseline could
 		// be reached, through the API key splash, and stays theirs.

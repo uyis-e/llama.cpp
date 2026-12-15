@@ -72,7 +72,7 @@
 	);
 
 	const recentEmptyMessage = $derived(
-		searchQuery.length > 0 ? 'No results found' : 'No conversations yet'
+		searchQuery.length > 0 ? '没有找到结果' : '暂无对话'
 	);
 </script>
 
@@ -102,7 +102,7 @@
 				>
 					<Pin class="h-3.5 w-3.5" />
 
-					<span>Pinned</span>
+					<span>已置顶</span>
 				</div>
 			</div>
 

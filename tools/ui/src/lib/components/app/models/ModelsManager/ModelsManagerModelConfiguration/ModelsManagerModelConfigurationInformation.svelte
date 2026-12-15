@@ -38,11 +38,11 @@
 		{
 			isCopyable: true,
 			isMono: true,
-			label: 'File Path',
+			label: '文件路径',
 			value: serverProps?.model_path ?? null
 		},
 		{
-			label: 'Context Size',
+			label: '上下文长度',
 			// the server reports the context it runs with once the model is loaded; until
 			// then the listing, or the Hub, says what the model can take
 			value: serverProps
@@ -53,27 +53,27 @@
 						? `${formatNumber(gguf.context_length)} tokens`
 						: null
 		},
-		{ label: 'Model Size', value: meta?.size ? formatFileSize(meta.size) : null },
+		{ label: '模型大小', value: meta?.size ? formatFileSize(meta.size) : null },
 		{
-			label: 'Parameters',
+			label: '参数量',
 			value: meta?.n_params
 				? formatParameters(meta.n_params)
 				: (option.parsedId?.params ?? (hubParameters ? formatParameters(hubParameters) : null))
 		},
-		{ label: 'Embedding Size', value: meta?.n_embd ? formatNumber(meta.n_embd) : null },
+		{ label: '嵌入维度', value: meta?.n_embd ? formatNumber(meta.n_embd) : null },
 		{
-			label: 'Vocabulary Size',
+			label: '词汇表大小',
 			value: meta?.n_vocab ? `${formatNumber(meta.n_vocab)} tokens` : null
 		},
-		{ isBadge: true, label: 'Quantization', value: quant },
+		{ isBadge: true, label: '量化', value: quant },
 		{
 			isBadge: true,
-			label: 'Architecture',
+			label: '架构',
 			value: (meta?.architecture as string) ?? gguf?.architecture ?? null
 		},
 		{
 			isBadge: true,
-			label: 'Draft sidecars',
+			label: '草稿辅助模型文件',
 			value:
 				draftSidecars.length > 0
 					? draftSidecars.map((badge) => badge.kind.toUpperCase()).join(', ')
@@ -81,19 +81,19 @@
 		},
 		{
 			isCopyable: true,
-			label: 'Draft repo',
+			label: '草稿模型仓库',
 			value: draftSidecars[0]?.repo ?? null
 		},
 		{
 			isBadge: true,
-			label: 'Draft quant',
+			label: '草稿模型量化',
 			value: draftSidecars[0]?.quant ?? null
 		},
 		{
-			label: 'Parallel Slots',
+			label: '并行槽位',
 			value: serverProps?.total_slots != null ? String(serverProps.total_slots) : null
 		},
-		{ isMono: true, label: 'Build Info', value: serverProps?.build_info ?? null }
+		{ isMono: true, label: '构建信息', value: serverProps?.build_info ?? null }
 	] satisfies Array<{
 		isBadge?: boolean;
 		isCopyable?: boolean;
@@ -110,7 +110,7 @@
 
 <div class="space-y-0">
 	<div class="flex items-center gap-3 border-b border-border/30 py-2.5">
-		<span class="text-sm text-muted-foreground">Model</span>
+		<span class="text-sm text-muted-foreground">模型</span>
 
 		<span class="ml-auto flex min-w-0 flex-1 items-center gap-2">
 			<span class="min-w-0 flex-1 overflow-x-auto font-mono text-xs whitespace-nowrap">
@@ -118,7 +118,7 @@
 			</span>
 
 			<ActionIconCopyToClipboard
-				ariaLabel="Copy model name to clipboard"
+				ariaLabel="复制模型名称"
 				canCopy
 				text={option.model}
 			/>
@@ -151,7 +151,7 @@
 
 					{#if row.isCopyable}
 						<ActionIconCopyToClipboard
-							ariaLabel="Copy value to clipboard"
+							ariaLabel="复制值"
 							canCopy
 							text={row.value}
 						/>
@@ -169,7 +169,7 @@
 
 	{#if modalities.length > 0}
 		<div class="flex items-center gap-3 border-b border-border/30 py-2.5 last:border-b-0">
-			<span class="text-sm text-muted-foreground">Modalities</span>
+		<span class="text-sm text-muted-foreground">模态</span>
 
 			<span class="ml-auto flex flex-wrap gap-1"><BadgesModality {modalities} /></span>
 		</div>
@@ -186,7 +186,7 @@
 <div class="mt-4">
 	<CollapsibleSection triggerClass={sectionTrigger}>
 		{#snippet trigger()}
-			<span class="text-sm font-medium">Chat Template</span>
+		<span class="text-sm font-medium">聊天模板</span>
 		{/snippet}
 
 		<pre

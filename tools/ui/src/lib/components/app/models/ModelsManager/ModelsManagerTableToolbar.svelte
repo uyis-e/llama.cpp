@@ -57,7 +57,7 @@
 		bind:ref={filterInput}
 		bind:value={filter}
 		class="w-full md:w-auto md:max-w-64"
-		placeholder="Search your models"
+		placeholder="搜索模型"
 		size={deviceStore.isMobile ? 'default' : 'sm'}
 	/>
 

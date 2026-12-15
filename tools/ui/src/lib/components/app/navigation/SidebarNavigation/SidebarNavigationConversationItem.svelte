@@ -209,7 +209,7 @@
 				</Tooltip.Trigger>
 
 				<Tooltip.Content>
-					<p>See parent conversation</p>
+					<p>查看上级对话</p>
 				</Tooltip.Content>
 			</Tooltip.Root>
 		{/if}
@@ -218,7 +218,7 @@
 			<Tooltip.Root>
 				<Tooltip.Trigger>
 					<div
-						aria-label="Stop generation"
+						aria-label="停止生成"
 						class="stop-button flex {ICON_CLASS_DEFAULT} shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground"
 						onclick={handleStop}
 						onkeydown={(e) => e.key === 'Enter' && handleStop(e)}
@@ -232,7 +232,7 @@
 				</Tooltip.Trigger>
 
 				<Tooltip.Content>
-					<p>Stop generation</p>
+					<p>停止生成</p>
 				</Tooltip.Content>
 			</Tooltip.Root>
 		{/if}
@@ -255,13 +255,13 @@
 					},
 					{
 						icon: Pencil,
-						label: 'Edit',
+						label: '编辑',
 						onclick: handleEdit,
 						shortcut: ['shift', 'cmd', 'e']
 					},
 					{
 						icon: Download,
-						label: 'Export',
+						label: '导出',
 						onclick: (e: Event) => {
 							e.stopPropagation();
 							conversationsStore.downloadConversation(conversation.id);
@@ -275,7 +275,7 @@
 					},
 					{
 						icon: Trash2,
-						label: 'Delete',
+						label: '删除',
 						onclick: handleDelete,
 						separator: true,
 						shortcut: ['shift', 'cmd', 'd'],

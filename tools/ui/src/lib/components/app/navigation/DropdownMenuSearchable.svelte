@@ -27,13 +27,13 @@
 	let {
 		children,
 		contentClass = '',
-		emptyMessage = 'No items found',
+		emptyMessage = '没有找到项目',
 		footer,
 		headerClass = '',
 		isEmpty = false,
 		onSearchChange,
 		onSearchKeyDown,
-		placeholder = 'Search...',
+		placeholder = '搜索...',
 		searchClass = '',
 		searchValue = $bindable('')
 	}: Props = $props();

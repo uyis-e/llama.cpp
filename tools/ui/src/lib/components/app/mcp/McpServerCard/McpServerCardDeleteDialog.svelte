@@ -14,7 +14,7 @@
 <AlertDialog.Root bind:open {onOpenChange}>
 	<AlertDialog.Content>
 		<AlertDialog.Header>
-			<AlertDialog.Title>Delete Server</AlertDialog.Title>
+			<AlertDialog.Title>删除服务器</AlertDialog.Title>
 
 			<AlertDialog.Description>
 				Are you sure you want to delete <strong>{displayName}</strong>? This action cannot be
@@ -23,7 +23,7 @@
 		</AlertDialog.Header>
 
 		<AlertDialog.Footer>
-			<AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+			<AlertDialog.Cancel>取消</AlertDialog.Cancel>
 
 			<AlertDialog.Action
 				class="text-destructive-foreground bg-destructive hover:bg-destructive/90"

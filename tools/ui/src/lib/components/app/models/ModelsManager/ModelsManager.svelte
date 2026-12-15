@@ -345,7 +345,7 @@
 	<Drawer.Content
 		class="data-[vaul-drawer-direction=bottom]:h-[85dvh] data-[vaul-drawer-direction=bottom]:max-h-[85dvh] data-[vaul-drawer-direction=right]:w-[30rem] data-[vaul-drawer-direction=right]:max-w-[calc(100vw-2rem)] data-[vaul-drawer-direction=right]:sm:max-w-[30rem]"
 	>
-		<Drawer.Title class="sr-only">Model details</Drawer.Title>
+		<Drawer.Title class="sr-only">模型详情</Drawer.Title>
 
 		<Drawer.Description class="sr-only">
 			Configuration, actions and metadata of the selected model.

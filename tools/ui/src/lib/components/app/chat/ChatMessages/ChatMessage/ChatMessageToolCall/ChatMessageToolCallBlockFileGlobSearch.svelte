@@ -23,7 +23,7 @@
 	{#snippet titleSnippet()}
 		{#if fileGlobMeta}
 			<span class="text-muted-foreground"
-				>{fileGlobMeta.include === '**' ? 'List files' : 'Search files'}&nbsp;</span
+				>{fileGlobMeta.include === '**' ? '列出文件' : '搜索文件'}&nbsp;</span
 			>
 
 			{#if fileGlobMeta.include !== '**'}
@@ -62,7 +62,7 @@
 				Total matches: <span class="font-mono">{meta.totalMatches ?? meta.matches.length}</span>
 			</div>
 		{:else}
-			<div class="text-xs text-muted-foreground/70 italic">No matches</div>
+			<div class="text-xs text-muted-foreground/70 italic">没有匹配项</div>
 
 			<div class="mt-1.5 text-xs text-muted-foreground/70 italic">
 				Total matches: <span class="font-mono">{meta?.totalMatches ?? 0}</span>

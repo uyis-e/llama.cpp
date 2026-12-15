@@ -42,7 +42,7 @@
 		<Dialog.Content class="z-1000001 max-w-2xl">
 			<Dialog.Header>
 				<Dialog.Title>
-					Select Conversations to {mode === 'export' ? 'Export' : 'Import'}
+					Select Conversations to {mode === 'export' ? '导出' : '导入'}
 				</Dialog.Title>
 
 				<Dialog.Description>

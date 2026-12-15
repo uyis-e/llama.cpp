@@ -76,7 +76,7 @@
 </script>
 
 <div
-	aria-label="System message with actions"
+	aria-label="系统消息及操作"
 	class="group flex flex-col items-end gap-3 md:gap-2 {className}"
 	role="group"
 >
@@ -90,7 +90,7 @@
 					editCtx.setContent(e.currentTarget.value);
 				}}
 				onkeydown={handleEditKeydown}
-				placeholder="Edit system message..."
+				placeholder="编辑系统提示词..."
 				style="max-height: var(--max-message-height);"
 				value={editCtx.editedContent}
 			></textarea>

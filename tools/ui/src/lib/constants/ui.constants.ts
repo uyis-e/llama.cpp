@@ -29,9 +29,9 @@ export const TOOL_GROUP_LABELS = {
 } as const;
 
 export const TOOL_SERVER_LABELS = {
-	[ToolSource.BROWSER]: 'Browser Tools',
-	[ToolSource.CUSTOM]: 'Custom Tools',
-	[ToolSource.SERVER]: 'Server Tools'
+	[ToolSource.BROWSER]: '浏览器工具',
+	[ToolSource.CUSTOM]: '自定义工具',
+	[ToolSource.SERVER]: '服务器工具'
 } as const;
 
 export const TOOLTIP_DELAY_DURATION = 500;
@@ -76,14 +76,14 @@ export const SIDEBAR_ACTIONS_ITEMS: DesktopIconStripItem[] = [
 		action: SidebarAction.NEW_CHAT,
 		icon: SquarePen,
 		keys: ['shift', 'cmd', 'o'],
-		tooltip: 'New chat'
+		tooltip: '新建对话'
 	},
-	{ icon: Search, keys: ['cmd', 'k'], tooltip: 'Search' },
+	{ icon: Search, keys: ['cmd', 'k'], tooltip: '搜索' },
 	{
 		action: SidebarAction.MANAGE_MODELS,
 		activeRouteId: MODELS_ROUTE_ID,
 		icon: MODEL_ICON,
-		tooltip: 'Models'
+		tooltip: '模型'
 	},
 	{
 		action: SidebarAction.MCP,
@@ -93,6 +93,6 @@ export const SIDEBAR_ACTIONS_ITEMS: DesktopIconStripItem[] = [
 	{
 		action: SidebarAction.SETTINGS,
 		icon: Settings,
-		tooltip: 'Settings'
+		tooltip: '设置'
 	}
 ];

@@ -456,7 +456,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
 		try {
 			localStorage.setItem(FAVORITE_MODELS_LOCALSTORAGE_KEY, JSON.stringify([...next]));
 		} catch {
-			toast.error('Failed to save favorite models to local storage');
+			toast.error('收藏模型保存到本地存储失败');
 		}
 	}
 
@@ -488,7 +488,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
 				JSON.stringify(Object.fromEntries(next))
 			);
 		} catch {
-			toast.error('Failed to save the model list state to local storage');
+			toast.error('模型列表状态保存到本地存储失败');
 		}
 	}
 
@@ -518,7 +518,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
 		try {
 			localStorage.setItem(HIDDEN_MODELS_LOCALSTORAGE_KEY, JSON.stringify([...next]));
 		} catch {
-			toast.error('Failed to save hidden models to local storage');
+			toast.error('隐藏模型保存到本地存储失败');
 		}
 	}
 
@@ -625,7 +625,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
 
 			return raw ? new Set(JSON.parse(raw) as string[]) : new Set();
 		} catch {
-			toast.error('Failed to load favorite models from local storage');
+			toast.error('从本地存储加载收藏模型失败');
 
 			return new Set();
 		}
@@ -676,7 +676,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
 			}
 		} catch (error) {
 			this.models = [];
-			this.error = error instanceof Error ? error.message : 'Failed to load models';
+			this.error = error instanceof Error ? error.message : '加载模型失败';
 
 			throw error;
 		} finally {

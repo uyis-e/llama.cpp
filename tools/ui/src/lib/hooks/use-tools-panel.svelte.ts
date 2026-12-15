@@ -49,13 +49,13 @@ export function useToolsPanel(): UseToolsPanelReturn {
 
 		// Tools endpoint unreachable (403) — server started without tools
 		if (toolsStore.isToolsEndpointUnreachable) {
-			return `To enable Server Tools you need to run llama-server with ${CLI_FLAGS.TOOLS} all or ${CLI_FLAGS.TOOLS} <name> flag. To see MCP Tools you need to add / enable MCP Server(s).`;
+			return `启用服务器工具，请运行 llama-server 并设置 ${CLI_FLAGS.TOOLS} all 或 ${CLI_FLAGS.TOOLS} <name> 参数。查看 MCP 工具，请添加或启用 MCP 服务器。`;
 		}
 
-		// Other errors — return null so UI shows "Failed to load tools"
+		// Other errors — return null so UI shows "工具加载失败"
 		if (toolsStore.error) return null;
 
-		return `To enable Server Tools you need to run llama-server with ${CLI_FLAGS.TOOLS} all or ${CLI_FLAGS.TOOLS} <name> flag. To see MCP Tools you need to add / enable MCP Server(s).`;
+		return `启用服务器工具，请运行 llama-server 并设置 ${CLI_FLAGS.TOOLS} all 或 ${CLI_FLAGS.TOOLS} <name> 参数。查看 MCP 工具，请添加或启用 MCP 服务器。`;
 	});
 
 	function isGroupChecked(group: ToolGroup): boolean {

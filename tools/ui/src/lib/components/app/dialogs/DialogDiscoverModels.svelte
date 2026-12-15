@@ -38,7 +38,7 @@
 			<Dialog.Title class="flex min-h-7 items-center gap-2">
 				<DISCOVER_ICON class="h-5 w-5" />
 
-				<span>Discover</span>
+				<span>发现模型</span>
 			</Dialog.Title>
 
 			<Dialog.Description class="sr-only">

@@ -25,7 +25,7 @@
 	let {
 		addButtonLabel = 'Add',
 		class: className = '',
-		emptyMessage = 'No items configured.',
+		emptyMessage = '尚未配置项目。',
 		keyPlaceholder = 'Key',
 		onPairsChange,
 		pairs,
@@ -152,7 +152,7 @@
 					></textarea>
 
 					<button
-						aria-label="Remove item"
+						aria-label="移除项目"
 						class="mt-1.5 shrink-0 cursor-pointer rounded-md p-1 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
 						onclick={() => removePair(index)}
 						type="button"

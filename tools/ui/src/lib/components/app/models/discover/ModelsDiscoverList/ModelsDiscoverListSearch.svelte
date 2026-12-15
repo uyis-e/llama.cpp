@@ -10,7 +10,7 @@
 
 	let {
 		onSearch,
-		placeholder = 'Search models on Hugging Face',
+		placeholder = '在 Hugging Face 上搜索模型',
 		value = $bindable('')
 	}: Props = $props();
 

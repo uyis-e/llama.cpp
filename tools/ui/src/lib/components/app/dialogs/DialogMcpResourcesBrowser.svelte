@@ -109,7 +109,7 @@
 				templatePreviewError = 'Failed to read resource';
 			}
 		} catch (error) {
-			templatePreviewError = error instanceof Error ? error.message : 'Unknown error';
+			templatePreviewError = error instanceof Error ? error.message : '未知错误';
 		} finally {
 			templatePreviewLoading = false;
 		}
@@ -135,7 +135,7 @@
 				toast.success(`Resource attached: ${knownResource.title || knownResource.name}`);
 			} else {
 				if (mcpStore.resources.isAttached(templatePreviewUri)) {
-					toast.info('Resource already attached');
+					toast.info('资源已添加');
 					handleOpenChange(false);
 
 					return;
@@ -260,7 +260,7 @@
 			<Dialog.Title class="flex items-center gap-2">
 				<FolderOpen class="h-5 w-5" />
 
-				<span>MCP Resources</span>
+				<span>MCP 资源</span>
 
 				{#if totalCount > 0}
 					<span class="text-sm font-normal text-muted-foreground">({totalCount})</span>
@@ -277,7 +277,7 @@
 			>
 				<X class="size-4" />
 
-				<span class="sr-only">Close</span>
+				<span class="sr-only">关闭</span>
 			</Dialog.Close>
 		</Dialog.Header>
 
@@ -374,7 +374,7 @@
 		</div>
 
 		<Dialog.Footer class="border-t border-border/30 px-6 py-4">
-			<Button onclick={() => handleOpenChange(false)} variant="outline">Cancel</Button>
+			<Button onclick={() => handleOpenChange(false)} variant="outline">取消</Button>
 
 			{#if hasTemplateResult}
 				<Button disabled={isAttaching} onclick={handleAttachTemplateResource}>

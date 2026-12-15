@@ -39,7 +39,7 @@
 				<ButtonGroup.Separator />
 
 				<DropdownMenu.Trigger
-					aria-label="More allow options"
+					aria-label="更多允许选项"
 					class={cn(
 						buttonVariants({ size: 'sm', variant: 'secondary' }),
 						'inline-flex cursor-pointer items-center !rounded-l-none !shadow-none !px-2'
@@ -66,7 +66,7 @@
 							? TOOL_SERVER_LABELS[ToolSource.SERVER]
 							: source === ToolSource.CUSTOM
 								? TOOL_SERVER_LABELS[ToolSource.CUSTOM]
-								: 'MCP Tools'}
+								: 'MCP 工具'}
 					<DropdownMenu.Item onclick={() => onDecision(ToolPermissionDecision.ALWAYS_SERVER)}>
 						Approve all tools from {providerName}
 					</DropdownMenu.Item>

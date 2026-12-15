@@ -18,7 +18,7 @@
 	const SIDECAR_BADGE_CLASS =
 		'rounded-md bg-primary px-1 py-0.5 text-[10px] font-semibold tracking-wide text-primary-foreground uppercase';
 
-	let tooltipText = $derived(`Add the ${companion.kind} draft for ${repoWithTag}`);
+	let tooltipText = $derived(`为 ${repoWithTag} 添加 ${companion.kind} 草稿模型`);
 
 	// a draft is pulled with its model, so the model is posted again with the kind
 	function addDraft() {

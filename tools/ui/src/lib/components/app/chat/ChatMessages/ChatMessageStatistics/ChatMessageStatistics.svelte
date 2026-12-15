@@ -174,7 +174,7 @@
 			{#if hasPromptStats || isLive}
 				{@render viewButton({
 					icon: BookOpenText,
-					label: 'Reading',
+					label: '读取',
 					tooltipText: 'Processing',
 					view: ChatMessageStatsView.READING
 				})}
@@ -183,7 +183,7 @@
 			{@render viewButton({
 				disabled: isGenerationDisabled,
 				icon: Sparkles,
-				label: 'Generation',
+				label: '生成',
 				tooltipText: isGenerationDisabled ? 'Waiting for tokens...' : 'Generation',
 				view: ChatMessageStatsView.GENERATION
 			})}
@@ -191,16 +191,16 @@
 			{#if hasAgenticStats}
 				{@render viewButton({
 					icon: Wrench,
-					label: 'Tools',
-					tooltipText: 'Tool calls',
+					label: '工具',
+					tooltipText: '工具调用',
 					view: ChatMessageStatsView.TOOLS
 				})}
 
 				{#if !hideSummary}
 					{@render viewButton({
 						icon: Layers,
-						label: 'Summary',
-						tooltipText: 'Agentic summary',
+						label: '摘要',
+						tooltipText: '智能体摘要',
 						view: ChatMessageStatsView.SUMMARY
 					})}
 				{/if}

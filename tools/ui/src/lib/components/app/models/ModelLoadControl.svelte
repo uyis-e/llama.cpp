@@ -78,7 +78,7 @@
 					iconSize="h-4 w-4"
 					onclick={() => modelsStore.status.load(option.model)}
 					stopPropagationOnClick
-					tooltip="Retry loading model"
+					tooltip="重试加载模型"
 					tooltipAsTitle
 				/>
 			{:else if isLoaded || isSleeping}
@@ -88,7 +88,7 @@
 					iconSize="h-4 w-4"
 					onclick={() => modelsStore.status.unload(option.model)}
 					stopPropagationOnClick
-					tooltip="Unload model"
+					tooltip="卸载模型"
 					tooltipAsTitle
 				/>
 			{:else}
@@ -98,7 +98,7 @@
 					iconSize="h-4 w-4"
 					onclick={() => modelsStore.status.load(option.model)}
 					stopPropagationOnClick
-					tooltip="Load model"
+					tooltip="加载模型"
 					tooltipAsTitle
 				/>
 			{/if}

@@ -54,7 +54,7 @@
 	}: Props = $props();
 
 	// File System Access API is opt-in (Chrome / Edge / Opera): the popover
-	// exposes a "Browse" button only when available.
+	// exposes a "浏览" button only when available.
 	const pickerSupported =
 		typeof window !== 'undefined' && typeof window.showDirectoryPicker === 'function';
 
@@ -72,7 +72,7 @@
 	const searchUnavailableMessage = $derived(
 		fileSearchKey === null
 			? 'File search is unavailable on this server - type a full path and press Enter'
-			: 'File search is disabled - type a full path and press Enter, or enable "Search files" in Settings > Tools'
+			: '文件搜索已关闭 - 输入完整路径并按 Enter，或前往“设置 > 工具”启用“搜索文件”'
 	);
 
 	let searchInputRef: HTMLInputElement | null = $state(null);
@@ -349,7 +349,7 @@
 		class="pointer-events-none absolute inset-0 opacity-0"
 		tabindex={-1}
 	>
-		<span class="sr-only">Open working directory picker</span>
+		<span class="sr-only">打开工作目录选择器</span>
 	</Popover.Trigger>
 
 	<Popover.Content
@@ -369,7 +369,7 @@
 				bind:value={query}
 				class="w-full"
 				onClose={closePicker}
-				placeholder="Choose working directory"
+				placeholder="选择工作目录"
 			/>
 
 			{#if !fileSearchEnabled}
@@ -395,7 +395,7 @@
 				>
 					<FolderOpen class="size-4 shrink-0 text-muted-foreground" />
 
-					<span>Browse</span>
+					<span>浏览</span>
 				</button>
 			{/if}
 

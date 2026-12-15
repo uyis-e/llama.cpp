@@ -26,6 +26,6 @@
 	{/if}
 
 	{#if details.lastModified}
-		<span>Updated {HuggingFaceService.formatRelativeTime(details.lastModified)}</span>
+		<span>更新于 {HuggingFaceService.formatRelativeTime(details.lastModified)}</span>
 	{/if}
 </div>

@@ -26,7 +26,7 @@ import { detectMcpTransportFromUrl } from '$lib/utils';
 function createConnectionErrorLog(message: string): MCPConnectionLog {
 	return {
 		level: MCPLogLevel.ERROR,
-		message: `Connection failed: ${message}`,
+		message: `连接失败：${message}`,
 		phase: MCPConnectionPhase.ERROR,
 		timestamp: new Date()
 	};
@@ -123,7 +123,7 @@ export class MCPHealthCheckManager {
 		if (!trimmedUrl) {
 			this.setState(server.id, {
 				logs: [],
-				message: 'Please enter a server URL first.',
+				message: '请先输入服务器 URL。',
 				status: HealthCheckStatus.ERROR
 			});
 
@@ -201,7 +201,7 @@ export class MCPHealthCheckManager {
 				await MCPService.disconnect(connection);
 			}
 		} catch (error) {
-			const message = error instanceof Error ? error.message : 'Unknown error occurred';
+			const message = error instanceof Error ? error.message : '发生未知错误';
 
 			if (logs.at(-1)?.phase !== MCPConnectionPhase.ERROR) {
 				logs.push(createConnectionErrorLog(message));

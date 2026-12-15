@@ -108,7 +108,7 @@
 				modelId={selectedOption.model}
 			/>
 		{:else}
-			<span class="min-w-0 font-medium">Select model</span>
+			<span class="min-w-0 font-medium">选择模型</span>
 		{/if}
 	</span>
 
@@ -185,7 +185,7 @@
 			isEmpty={ms.isEmpty && ms.isCurrentModelInCache}
 			onSearchChange={(v) => ms.setSearchTerm(v)}
 			{onSearchKeyDown}
-			placeholder="Search models..."
+				placeholder="搜索模型..."
 			searchClass="bg-transparent"
 			searchValue={ms.searchTerm}
 		>
@@ -225,7 +225,7 @@
 					modelId={currentModel}
 				/>
 
-				<span class="ml-2 text-xs whitespace-nowrap opacity-70">(not available)</span>
+				<span class="ml-2 text-xs whitespace-nowrap opacity-70">（不可用）</span>
 			</button>
 		{/if}
 

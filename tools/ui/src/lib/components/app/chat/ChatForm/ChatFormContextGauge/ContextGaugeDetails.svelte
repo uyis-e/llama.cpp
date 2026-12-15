@@ -33,7 +33,7 @@
 </script>
 
 <div class="mt-3 border-t border-border/50 pt-4">
-	<p class="text-xs text-muted-foreground max-md:text-[13px]">Token usage details</p>
+	<p class="text-xs text-muted-foreground max-md:text-[13px]">令牌用量详情</p>
 
 	<div class="flex flex-col gap-4 pt-4 text-xs max-md:gap-5 max-md:text-[13px]">
 		{#if hasCumulative}
@@ -47,7 +47,7 @@
 				<div class="flex flex-col gap-2">
 					{#if cumulativeRead > 0}
 						<ContextGaugeDetailRow
-							label="Prompt tokens evaluated"
+							label="已处理的提示词令牌"
 							subtitle={cumulativeCacheTotal > 0
 								? `${cumulativeCacheTotal.toLocaleString()} reused from KV cache`
 								: undefined}
@@ -57,7 +57,7 @@
 
 					{#if cumulativeOutput > 0}
 						<ContextGaugeDetailRow
-							label="Tokens generated"
+							label="已生成的令牌"
 							value={`${cumulativeOutput.toLocaleString()} tok`}
 						/>
 					{/if}
@@ -76,7 +76,7 @@
 				<div class="flex flex-col gap-2">
 					{#if currentRead > 0}
 						<ContextGaugeDetailRow
-							label="Prompt"
+							label="提示词"
 							subtitle={currentCache > 0
 								? `${currentFresh.toLocaleString()} fresh + ${currentCache.toLocaleString()} cached`
 								: undefined}
@@ -86,14 +86,14 @@
 
 					{#if currentOutput > 0}
 						<ContextGaugeDetailRow
-							label="Generated"
+							label="已生成"
 							value={`${currentOutput.toLocaleString()} tok`}
 						/>
 					{/if}
 
 					<div class="pt-1 mt-0.5 border-t border-border/30">
 						<div class="flex justify-between">
-							<span class="text-muted-foreground">KV cache total</span>
+							<span class="text-muted-foreground">KV 缓存总量</span>
 
 							<span class="font-mono font-medium">{kvTotal.toLocaleString()} tok</span>
 						</div>
@@ -105,7 +105,7 @@
 		{#if averageTokensPerSecond !== null}
 			<div class="pt-1.5 mt-1 border-t border-border/30">
 				<ContextGaugeDetailRow
-					label="Avg speed"
+					label="平均速度"
 					value={`${averageTokensPerSecond.toFixed(1)}${STATS_UNITS.TOKENS_PER_SECOND}`}
 				/>
 			</div>

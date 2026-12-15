@@ -52,10 +52,10 @@
 			if (result) {
 				content = result;
 			} else {
-				error = 'Failed to load resource content';
+					error = '加载资源内容失败';
 			}
 		} catch (e) {
-			error = e instanceof Error ? e.message : 'Unknown error';
+				error = e instanceof Error ? e.message : '未知错误';
 		} finally {
 			isLoading = false;
 		}
@@ -79,7 +79,7 @@
 		<div class="flex flex-col items-center justify-center gap-2 py-8 text-muted-foreground">
 			<FileText class="h-8 w-8 opacity-50" />
 
-			<span class="text-sm">Select a resource to preview</span>
+			<span class="text-sm">选择要预览的资源</span>
 		</div>
 	{:else}
 		<div class="flex items-start justify-between gap-2">
@@ -95,7 +95,7 @@
 
 			<div class="flex items-center gap-1">
 				<ActionIconCopyToClipboard
-					ariaLabel="Copy content"
+					ariaLabel="复制内容"
 					canCopy={!isLoading && !!getResourceTextContent(content)}
 					text={getResourceTextContent(content)}
 				/>
@@ -105,7 +105,7 @@
 					disabled={isLoading || !getResourceTextContent(content)}
 					onclick={handleDownload}
 					size="sm"
-					title="Download content"
+				title="下载内容"
 					variant="ghost"
 				>
 					<Download class="h-3.5 w-3.5" />
@@ -146,13 +146,13 @@
 						<div class="flex items-center gap-2 rounded bg-muted p-2 text-sm text-muted-foreground">
 							<FileText class={ICON_CLASS_DEFAULT} />
 
-							<span>Binary content ({blob.mimeType || 'unknown type'})</span>
+							<span>二进制内容（{blob.mimeType || '未知类型'}）</span>
 						</div>
 					{/if}
 				{/each}
 
 				{#if !textContent && blobContent.length === 0}
-					<div class="py-4 text-center text-sm text-muted-foreground">No content available</div>
+				<div class="py-4 text-center text-sm text-muted-foreground">没有可用内容</div>
 				{/if}
 			{/if}
 		</div>

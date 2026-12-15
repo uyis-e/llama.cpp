@@ -249,16 +249,16 @@
 		onOpenAutoFocus={(event) => deviceStore.isMobile && event.preventDefault()}
 	>
 		<Dialog.Header>
-			<Dialog.Title class="select-none">Add New MCP Server</Dialog.Title>
+			<Dialog.Title class="select-none">添加 MCP 服务器</Dialog.Title>
 		</Dialog.Header>
 
 		{#if recommendationsToShow.length > 0}
 			<div class="space-y-3 pt-2">
 				<div class="flex items-center justify-between gap-3">
-					<h3 class="text-sm font-medium">Recommended Servers</h3>
+					<h3 class="text-sm font-medium">推荐的服务器</h3>
 
 					<Button class="text-muted-foreground" onclick={handleDismissAll} size="sm" variant="ghost"
-						>Dismiss</Button
+						>关闭</Button
 					>
 				</div>
 
@@ -298,7 +298,7 @@
 					Cancel
 				</Button>
 
-				<Button aria-label="Save" disabled={!canSave} size="sm" type="submit" variant="default">
+				<Button aria-label="保存" disabled={!canSave} size="sm" type="submit" variant="default">
 					Add
 				</Button>
 			</Dialog.Footer>

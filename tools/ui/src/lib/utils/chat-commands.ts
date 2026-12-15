@@ -27,7 +27,7 @@ export function getChatCommands(options: ChatCommandsOptions): ChatFormCommand[]
 		},
 		{
 			action: ChatFormCommandAction.MODEL,
-			description: 'Select model',
+			description: '选择模型',
 			disabled: !options.showModelSelector,
 			name: 'model'
 		}

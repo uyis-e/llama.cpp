@@ -11,7 +11,7 @@
 	let {
 		class: className,
 		onInput,
-		placeholder = 'Search conversations...',
+		placeholder = '搜索对话...',
 		value = $bindable('')
 	}: Props = $props();
 </script>

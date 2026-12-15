@@ -72,7 +72,7 @@
 </script>
 
 <svelte:head>
-	<title>Search · llama.cpp</title>
+	<title>搜索 · llama.cpp</title>
 </svelte:head>
 
 <div class="fixed top-0 z-10 left-0 right-0 p-2">
@@ -81,7 +81,7 @@
 		bind:value={searchQuery}
 		autofocus
 		onClose={handleBack}
-		placeholder="Search conversations..."
+		placeholder="搜索对话..."
 	/>
 </div>
 

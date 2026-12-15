@@ -18,7 +18,7 @@
 	<div class="mb-2 flex items-center gap-4">
 		<SearchInput
 			onInput={(value) => onSearch?.(value)}
-			placeholder="Search resources..."
+			placeholder="搜索资源..."
 			value={searchQuery}
 		/>
 
@@ -27,7 +27,7 @@
 			disabled={isLoading}
 			onclick={onRefresh}
 			size="sm"
-			title="Refresh resources"
+			title="刷新资源"
 			variant="ghost"
 		>
 			{#if isLoading}
@@ -38,5 +38,5 @@
 		</Button>
 	</div>
 
-	<h3 class="text-sm font-medium">Available resources</h3>
+	<h3 class="text-sm font-medium">可用资源</h3>
 </div>

@@ -19,7 +19,7 @@ export function modelRowActions(
 		? [
 				{
 					icon: Compass,
-					label: 'See in Discover',
+				label: '在模型发现中查看',
 					onclick: () => uiStore.openModelsDiscover(repoOf(option.model)),
 					separator: true
 				}
@@ -35,12 +35,12 @@ export function modelRowActions(
 		return [
 			{
 				icon: isPaused ? MODEL_DOWNLOAD_ICONS.resume : MODEL_DOWNLOAD_ICONS.pause,
-				label: isPaused ? 'Resume downloading' : 'Pause downloading',
+				label: isPaused ? '继续下载' : '暂停下载',
 				onclick: () => void modelsStore.status.toggleDownload(option.model)
 			},
 			{
 				icon: Trash2,
-				label: isPaused ? 'Delete from disk' : 'Cancel download',
+				label: isPaused ? '从磁盘删除' : '取消下载',
 				onclick: () => onDelete(option),
 				separator: true,
 				variant: 'destructive' as const
@@ -52,19 +52,19 @@ export function modelRowActions(
 	return [
 		{
 			icon: favorite ? HeartOff : Heart,
-			label: favorite ? 'Remove from favorites' : 'Add to favorites',
+			label: favorite ? '取消收藏' : '添加到收藏',
 			onclick: () => modelsStore.toggleFavorite(option.model)
 		},
 		{
 			icon: Trash2,
-			label: 'Delete from disk',
+			label: '从磁盘删除',
 			onclick: () => onDelete(option),
 			separator: true,
 			variant: 'destructive' as const
 		},
 		{
 			icon: isHidden ? Eye : EyeOff,
-			label: isHidden ? 'Unhide model' : 'Hide model',
+			label: isHidden ? '取消隐藏模型' : '隐藏模型',
 			onclick: () => modelsStore.toggleHidden(option.id),
 			separator: true
 		},

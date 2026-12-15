@@ -30,7 +30,7 @@
 	function getStatusText() {
 		if (loading) return 'Connecting...';
 
-		if (error) return 'Connection Error';
+		if (error) return '连接错误';
 
 		if (serverData) return 'Connected';
 

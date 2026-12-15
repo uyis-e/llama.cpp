@@ -43,7 +43,7 @@ export const RESOURCE_TEXT_CONTENT_SEPARATOR = '\n\n';
 export const RESOURCE_UNKNOWN_TYPE = 'unknown type';
 
 // Label prefix for binary blob content
-export const BINARY_CONTENT_LABEL = 'Binary content';
+export const BINARY_CONTENT_LABEL = '二进制内容';
 
 /**
  * Mapping from image MIME types to file extensions.

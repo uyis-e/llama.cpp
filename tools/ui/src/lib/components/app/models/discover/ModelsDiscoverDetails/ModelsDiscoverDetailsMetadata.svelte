@@ -33,20 +33,20 @@
 <div class="flex flex-wrap items-center gap-1.5">
 	{#if gguf?.total}
 		<ModelsDiscoverDetailsMetadataItem
-			label="Model size"
+			label="模型大小"
 			value="{formatParameters(gguf.total)} params"
 		/>
 	{/if}
 
 	{#if gguf?.context_length}
 		<ModelsDiscoverDetailsMetadataItem
-			label="Context"
+			label="上下文"
 			value={gguf.context_length.toLocaleString()}
 		/>
 	{/if}
 
 	{#if gguf?.architecture}
-		<ModelsDiscoverDetailsMetadataItem label="Architecture" value={gguf.architecture} />
+		<ModelsDiscoverDetailsMetadataItem label="架构" value={gguf.architecture} />
 	{/if}
 
 	{#if gguf?.chat_template}
@@ -62,7 +62,7 @@
 	{/if}
 
 	{#if licenseTag}
-		<ModelsDiscoverDetailsMetadataItem label="License" value={licenseTag} />
+		<ModelsDiscoverDetailsMetadataItem label="许可证" value={licenseTag} />
 	{/if}
 
 	{#if details.gated === true}

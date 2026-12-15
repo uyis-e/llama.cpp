@@ -226,7 +226,7 @@
 					value={draftKind}
 				>
 					<Select.Trigger
-						aria-label="Draft type"
+						aria-label="草稿类型"
 						class={draftKindReadonly
 							? 'disabled:cursor-default disabled:opacity-100 [&_svg]:hidden'
 							: ''}
@@ -244,7 +244,7 @@
 					</Select.Content>
 				</Select.Root>
 
-				<label class="cursor-pointer" for="discover-draft-sidecars">draft sidecar</label>
+				<label class="cursor-pointer" for="discover-draft-sidecars">草稿辅助模型文件</label>
 			</div>
 		{/if}
 	</section>

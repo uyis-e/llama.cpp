@@ -133,7 +133,7 @@
 	{#if downloadEntries.length > 0 && !isSearching}
 		<ModelsSection
 			count={downloadEntries.length}
-			label="Downloading"
+			label="正在下载"
 			persistKey="discover-downloads"
 			sticky
 			stickyClass="sticky z-10 bg-background"
@@ -176,14 +176,14 @@
 				</Button>
 			</div>
 		{:else if !modelsDiscoverStore.loading && !modelsDiscoverStore.searching && modelsDiscoverStore.models.length === 0}
-			<p class="p-4 text-sm text-muted-foreground">No models found</p>
+			<p class="p-4 text-sm text-muted-foreground">未找到模型</p>
 		{:else}
 			{#if isSearching}
 				{@render catalog()}
 			{:else}
 				<ModelsSection
 					count={modelsDiscoverStore.models.length}
-					label="Suggested models"
+					label="推荐模型"
 					persistKey="discover-suggested"
 					sticky
 					stickyClass="sticky z-10 bg-background"

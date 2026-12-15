@@ -28,7 +28,7 @@
 
 	const REASONING_HEADER = 'Reasoning';
 	const REASONING_HEADER_PENDING = 'Reasoning...';
-	const REASONING_SUBTITLE_ERROR = 'Error';
+	const REASONING_SUBTITLE_ERROR = '错误';
 	const REASONING_SUBTITLE_CANCELLED = 'Cancelled';
 
 	const isPending = $derived(section.type === AgenticSectionType.REASONING_PENDING);

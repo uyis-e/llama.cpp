@@ -72,7 +72,7 @@
 <!-- the level belongs to the chat, not to the model list -->
 {#if isMobile}
 	<Button
-		aria-label="Reasoning effort"
+		aria-label="思考强度"
 		class="h-auto gap-1 rounded-sm bg-transparent! backdrop-blur-none! {isDefault
 			? 'px-1'
 			: 'px-1.75!'} py-1 text-xs max-md:h-8"
@@ -85,7 +85,7 @@
 	<Drawer.Root bind:open={isOpen}>
 		<Drawer.Content>
 			<Drawer.Header>
-				<Drawer.Title>Reasoning effort</Drawer.Title>
+				<Drawer.Title>思考强度</Drawer.Title>
 			</Drawer.Header>
 
 			<div class="flex flex-col px-2 pb-4">
@@ -101,7 +101,7 @@
 			{#snippet child({ props })}
 				<Button
 					{...props}
-					aria-label="Reasoning effort"
+					aria-label="思考强度"
 					class="h-auto gap-1 rounded-sm bg-transparent! backdrop-blur-none! {isDefault
 						? 'px-1'
 						: 'px-1.75!'} py-1 text-xs hover:bg-transparent!"

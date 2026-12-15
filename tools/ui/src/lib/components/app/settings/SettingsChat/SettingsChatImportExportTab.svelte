@@ -59,10 +59,10 @@
 
 			showSettingsExportSummary = true;
 			showSettingsImportSummary = false;
-			toast.success('Settings exported');
+			toast.success('设置已导出');
 		} catch (err) {
 			console.error('Failed to export settings:', err);
-			toast.error('Failed to export settings');
+			toast.error('导出设置失败');
 		}
 	}
 
@@ -87,7 +87,7 @@
 					const data = JSON.parse(text);
 
 					if (!data || typeof data !== 'object' || !data.config) {
-						toast.error('Invalid settings file: missing config');
+						toast.error('设置文件无效：缺少配置');
 
 						return;
 					}
@@ -96,17 +96,17 @@
 
 					showSettingsImportSummary = true;
 					showSettingsExportSummary = false;
-					toast.success('Settings imported successfully');
+					toast.success('设置已成功导入');
 				} catch (err) {
 					console.error('Failed to import settings:', err);
-					toast.error('Failed to import settings');
+					toast.error('导入设置失败');
 				}
 			};
 
 			input.click();
 		} catch (err) {
 			console.error('Failed to open file picker:', err);
-			toast.error('Failed to open file picker');
+			toast.error('打开文件选择器失败');
 		}
 	}
 
@@ -115,7 +115,7 @@
 			const allConversations = conversationsStore.conversations;
 
 			if (allConversations.length === 0) {
-				toast.info('No conversations to export');
+				toast.info('没有可导出的对话');
 
 				return;
 			}
@@ -133,7 +133,7 @@
 			showExportDialog = true;
 		} catch (err) {
 			console.error('Failed to load conversations:', err);
-			alert('Failed to load conversations');
+			alert('加载对话失败');
 		}
 	}
 
@@ -155,7 +155,7 @@
 			showExportDialog = false;
 		} catch (err) {
 			console.error('Export failed:', err);
-			alert('Failed to export conversations');
+			alert('导出对话失败');
 		}
 	}
 
@@ -185,7 +185,7 @@
 					messageCountMap = createMessageCountMap(importedData);
 					showImportDialog = true;
 				} catch (err: unknown) {
-					const message = err instanceof Error ? err.message : 'Unknown error';
+					const message = err instanceof Error ? err.message : '未知错误';
 
 					console.error('Failed to parse file:', err);
 					alert(`Failed to parse file: ${message}`);
@@ -230,7 +230,7 @@
 			const allConversations = conversationsStore.conversations;
 
 			if (allConversations.length === 0) {
-				toast.info('No conversations to delete');
+				toast.info('没有可删除的对话');
 
 				return;
 			}
@@ -238,7 +238,7 @@
 			showDeleteDialog = true;
 		} catch (err) {
 			console.error('Failed to load conversations for deletion:', err);
-			toast.error('Failed to load conversations');
+			toast.error('加载对话失败');
 		}
 	}
 
@@ -258,54 +258,54 @@
 </script>
 
 <div in:fade={{ duration: 150 }} class="space-y-12">
-	<SettingsGroup title="Conversations">
+	<SettingsGroup title="对话">
 		<SettingsChatImportExportSection
 			IconComponent={Download}
-			buttonText="Export conversations"
-			description="Download your conversations as a ZIP of JSONL files. This includes all messages, attachments, and conversation history."
+			buttonText="导出对话"
+			description="将对话下载为 ZIP 格式的 JSONL 文件，包含所有消息、附件和对话历史。"
 			onclick={handleExportClick}
-			summary={{ items: exportedConversations, show: showExportSummary, verb: 'Exported' }}
-			title="Export"
+			summary={{ items: exportedConversations, show: showExportSummary, verb: '已导出' }}
+			title="导出"
 		/>
 
 		<SettingsChatImportExportSection
 			IconComponent={Upload}
-			buttonText="Import conversations"
-			description="Import one or more conversations from a previously exported ZIP or JSONL file. This will merge with your existing conversations."
+			buttonText="导入对话"
+			description="从之前导出的 ZIP 或 JSONL 文件导入一个或多个对话，并与现有对话合并。"
 			onclick={handleImportClick}
-			summary={{ items: importedConversations, show: showImportSummary, verb: 'Imported' }}
-			title="Import"
+			summary={{ items: importedConversations, show: showImportSummary, verb: '已导入' }}
+			title="导入"
 		/>
 
 		<SettingsChatImportExportSection
 			IconComponent={Trash2}
 			buttonClass="text-destructive-foreground justify-start justify-self-start bg-destructive hover:bg-destructive/80 md:w-auto"
-			buttonText="Delete all conversations"
+			buttonText="删除所有对话"
 			buttonVariant="destructive"
-			description="Permanently delete all conversations and their messages. This action cannot be undone. Consider exporting your conversations first if you want to keep a backup."
+			description="永久删除所有对话及其消息。此操作无法撤销。如需备份，请先导出对话。"
 			onclick={handleDeleteAllClick}
-			title="Delete All"
+			title="全部删除"
 			titleClass="text-destructive"
 		/>
 	</SettingsGroup>
 
-	<SettingsGroup title="Settings">
+	<SettingsGroup title="设置">
 		<SettingsChatImportExportSection
 			IconComponent={Download}
-			buttonText="Export settings"
-			description="Export your chat settings and preferences as a JSON file."
+			buttonText="导出设置"
+			description="将聊天设置和偏好导出为 JSON 文件。"
 			onclick={handleSettingsExport}
-			summary={{ items: [], show: showSettingsExportSummary, verb: 'Exported' }}
-			title="Export"
+			summary={{ items: [], show: showSettingsExportSummary, verb: '已导出' }}
+			title="导出"
 		/>
 
 		<SettingsChatImportExportSection
 			IconComponent={Upload}
-			buttonText="Import settings"
-			description="Import chat settings from a previously exported JSON file. This will merge with your existing settings."
+			buttonText="导入设置"
+			description="从之前导出的 JSON 文件导入聊天设置，并与现有设置合并。"
 			onclick={handleSettingsImport}
-			summary={{ items: [], show: showSettingsImportSummary, verb: 'Imported' }}
-			title="Import"
+		summary={{ items: [], show: showSettingsImportSummary, verb: '已导入' }}
+			title="导入"
 		/>
 	</SettingsGroup>
 </div>
@@ -337,12 +337,12 @@
 
 <DialogConfirmation
 	bind:open={showDeleteDialog}
-	cancelText="Cancel"
-	confirmText="Delete All"
-	description="Are you sure you want to delete all conversations? This action cannot be undone and will permanently remove all your conversations and messages."
+	cancelText="取消"
+	confirmText="全部删除"
+	description="确定要删除所有对话吗？此操作无法撤销，并会永久删除所有对话及其消息。"
 	icon={Trash2}
 	onCancel={handleDeleteAllCancel}
 	onConfirm={handleDeleteAllConfirm}
-	title="Delete all conversations"
+	title="删除所有对话"
 	variant="destructive"
 />

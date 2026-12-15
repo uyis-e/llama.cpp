@@ -18,7 +18,7 @@
 	}
 
 	let {
-		cancelText = 'Cancel',
+		cancelText = '取消',
 		children,
 		confirmText = 'Confirm',
 		description,

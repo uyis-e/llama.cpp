@@ -37,7 +37,7 @@
 		{/if}
 
 		{#if showCopyIcon}
-			<ActionIconCopyToClipboard ariaLabel="Copy model name" text={model || ''} />
+			<ActionIconCopyToClipboard ariaLabel="复制模型名称" text={model || ''} />
 		{/if}
 	</BadgeInfo>
 {/snippet}

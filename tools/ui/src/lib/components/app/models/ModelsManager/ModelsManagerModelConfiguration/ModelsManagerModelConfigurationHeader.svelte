@@ -43,17 +43,17 @@
 	let isLoading = $derived(status === ServerModelStatus.LOADING);
 
 	let statusLabel = $derived.by(() => {
-		if (isDownload) return isDownloadPaused ? 'Paused' : 'Downloading';
+		if (isDownload) return isDownloadPaused ? '已暂停' : '正在下载';
 
-		if (status === ServerModelStatus.LOADING) return 'Loading';
+		if (status === ServerModelStatus.LOADING) return '正在加载';
 
-		if (status === ServerModelStatus.FAILED) return 'Failed to load';
+		if (status === ServerModelStatus.FAILED) return '加载失败';
 
-		if (status === ServerModelStatus.SLEEPING) return 'Sleeping';
+		if (status === ServerModelStatus.SLEEPING) return '休眠中';
 
-		if (isLoaded) return 'Loaded';
+		if (isLoaded) return '已加载';
 
-		return 'Not loaded';
+		return '未加载';
 	});
 
 	let statusDot = $derived.by(() => {
@@ -111,7 +111,7 @@
 		<!-- a phone's bottom drawer closes by its handle and overlay, it needs no button -->
 		{#if !isMobile}
 			<Button
-				aria-label="Close details"
+				aria-label="关闭详情"
 				class="h-7 w-7"
 				onclick={onClose}
 				size="icon"

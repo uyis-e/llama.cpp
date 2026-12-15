@@ -213,7 +213,7 @@ export class ModelStatusManager {
 	 */
 	async cancelDownload(repoWithTag: string): Promise<boolean> {
 		if (!serverStore.isRouterMode) {
-			toast.error('Model downloads are only available in router mode');
+			toast.error('模型下载仅在路由器模式下可用');
 
 			return false;
 		}
@@ -253,7 +253,7 @@ export class ModelStatusManager {
 
 			return ok;
 		} catch (error) {
-			toast.error(`Failed to cancel: ${error instanceof Error ? error.message : 'unknown error'}`);
+			toast.error(`取消失败：${error instanceof Error ? error.message : '未知错误'}`);
 
 			return false;
 		}
@@ -270,9 +270,9 @@ export class ModelStatusManager {
 
 		try {
 			await ModelsService.unload(modelId);
-			toast.info(`Load cancelled: ${this.host.toDisplayName(modelId)}`);
+			toast.info(`已取消加载：${this.host.toDisplayName(modelId)}`);
 		} catch (error) {
-			toast.error(`Failed to cancel load: ${this.host.toDisplayName(modelId)}`);
+			toast.error(`取消加载失败：${this.host.toDisplayName(modelId)}`);
 
 			throw error;
 		}
@@ -292,7 +292,7 @@ export class ModelStatusManager {
 	 */
 	async downloadModel(repoWithTag: string, extraSidecars: ModelSidecar[] = []): Promise<void> {
 		if (!serverStore.isRouterMode) {
-			toast.error('Model downloads are only available in router mode');
+			toast.error('模型下载仅在路由器模式下可用');
 
 			return;
 		}
@@ -339,7 +339,7 @@ export class ModelStatusManager {
 			const res = await ModelsService.downloadModel(model, sidecars);
 
 			if (!res.success) {
-				throw new Error(res.error?.message ?? 'Server rejected the download request');
+				throw new Error(res.error?.message ?? '服务器拒绝了下载请求');
 			}
 
 			// the marker gives way to the live entry, seeded with the last reported
@@ -349,7 +349,7 @@ export class ModelStatusManager {
 			this.failedDownloads.delete(model);
 			this.downloadSidecars.set(model, sidecars);
 
-			toast.success(`Download started: ${this.host.toDisplayName(model)}`);
+			toast.success(`已开始下载：${this.host.toDisplayName(model)}`);
 		} catch (error) {
 			// the download did not start: the optimistic entry goes, and a resumed one
 			// stays paused rather than dropping off the list
@@ -359,9 +359,9 @@ export class ModelStatusManager {
 				this.setPausedDownload(model, snapshot);
 			}
 
-			const reason = error instanceof Error ? error.message : 'unknown error';
+			const reason = error instanceof Error ? error.message : '未知错误';
 
-			toast.error(`Download failed: ${model} (${reason})`);
+			toast.error(`下载失败：${model}（${reason}）`);
 
 			throw error;
 		} finally {
@@ -501,11 +501,11 @@ export class ModelStatusManager {
 		try {
 			await ModelsService.load(modelId);
 			await reachedLoaded;
-			toast.success(`Model loaded: ${this.host.toDisplayName(modelId)}`);
+			toast.success(`模型已加载：${this.host.toDisplayName(modelId)}`);
 		} catch (error) {
-			this.rejectStatus(modelId, error instanceof Error ? error : new Error('load failed'));
-			this.host.error = error instanceof Error ? error.message : 'Failed to load model';
-			toast.error(`Failed to load model: ${this.host.toDisplayName(modelId)}`);
+			this.rejectStatus(modelId, error instanceof Error ? error : new Error('加载失败'));
+			this.host.error = error instanceof Error ? error.message : '加载模型失败';
+			toast.error(`加载模型失败：${this.host.toDisplayName(modelId)}`);
 
 			throw error;
 		} finally {
@@ -521,7 +521,7 @@ export class ModelStatusManager {
 	 */
 	async pauseDownload(repoWithTag: string): Promise<void> {
 		if (!serverStore.isRouterMode) {
-			toast.error('Model downloads are only available in router mode');
+			toast.error('模型下载仅在路由器模式下可用');
 
 			return;
 		}
@@ -551,7 +551,7 @@ export class ModelStatusManager {
 				this.downloadProgress.set(model, snapshot ?? emptyDownloadProgress());
 			}
 
-			toast.error(`Failed to pause: ${model}`);
+			toast.error(`暂停失败：${model}`);
 		}
 	}
 
@@ -613,11 +613,11 @@ export class ModelStatusManager {
 		try {
 			await ModelsService.unload(modelId);
 			await reachedUnloaded;
-			toast.info(`Model unloaded: ${this.host.toDisplayName(modelId)}`);
+			toast.info(`模型已卸载：${this.host.toDisplayName(modelId)}`);
 		} catch (error) {
 			this.rejectStatus(modelId, error instanceof Error ? error : new Error('unload failed'));
-			this.host.error = error instanceof Error ? error.message : 'Failed to unload model';
-			toast.error(`Failed to unload model: ${this.host.toDisplayName(modelId)}`);
+			this.host.error = error instanceof Error ? error.message : '卸载模型失败';
+			toast.error(`卸载模型失败：${this.host.toDisplayName(modelId)}`);
 
 			throw error;
 		} finally {
@@ -684,10 +684,10 @@ export class ModelStatusManager {
 			// the quant chips to "downloaded" without waiting for a dialog reopen
 			void this.host.fetchRouterModels();
 
-			toast.success(`Download finished: ${this.host.toDisplayName(event.model)}`);
+			toast.success(`下载完成：${this.host.toDisplayName(event.model)}`);
 		} else {
 			this.failedDownloads.add(event.model);
-			toast.error(`Download failed: ${this.host.toDisplayName(event.model)}`);
+			toast.error(`下载失败：${this.host.toDisplayName(event.model)}`);
 		}
 	}
 

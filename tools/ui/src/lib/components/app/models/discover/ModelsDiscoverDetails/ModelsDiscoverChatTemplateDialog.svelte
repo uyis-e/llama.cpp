@@ -38,10 +38,10 @@
 			class="flex-row items-center gap-2 border-b border-border/40 p-4"
 			showCloseButton={false}
 		>
-			<Dialog.Title class="text-sm font-semibold">Chat template</Dialog.Title>
+			<Dialog.Title class="text-sm font-semibold">聊天模板</Dialog.Title>
 
 			<Button
-				aria-label="Copy chat template"
+				aria-label="复制聊天模板"
 				class="h-auto gap-1.5 px-2 py-1 text-xs"
 				onclick={() => void copy()}
 				size="sm"
@@ -57,7 +57,7 @@
 			</Button>
 
 			<Dialog.Close
-				aria-label="Close"
+				aria-label="关闭"
 				class="ml-auto inline-flex cursor-pointer items-center justify-center rounded-md p-1.5 text-muted-foreground/70 transition-colors hover:bg-muted-foreground/10 hover:text-foreground"
 				type="button"
 			>

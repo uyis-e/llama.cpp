@@ -69,7 +69,7 @@
 
 <form class="contents" onsubmit={handleSubmit}>
 	<div class="space-y-4">
-		<p class="font-medium">Configure Server</p>
+		<p class="font-medium">配置服务器</p>
 
 		<McpServerForm
 			headers={editHeaders}
@@ -85,7 +85,7 @@
 		/>
 
 		<div class="flex items-center justify-end gap-2">
-			<Button onclick={onCancel} size="sm" variant="secondary">Cancel</Button>
+			<Button onclick={onCancel} size="sm" variant="secondary">取消</Button>
 
 			<Button disabled={!canSave} size="sm" type="submit">
 				{serverUrl.trim() ? 'Update' : 'Add'}

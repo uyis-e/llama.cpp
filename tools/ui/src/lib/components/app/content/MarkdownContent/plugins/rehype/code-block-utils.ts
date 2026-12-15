@@ -80,7 +80,7 @@ export function createPreviewButton(
 export function createToggleSourceButton(
 	id: string,
 	idAttribute: string,
-	title: string = 'Toggle source'
+	title: string = '切换源码显示'
 ): Element {
 	return createButton(TOGGLE_SOURCE_BTN_CLASS, title, CODE_ICON_SVG, id, idAttribute, {
 		'aria-pressed': 'false'

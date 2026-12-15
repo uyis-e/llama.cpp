@@ -14,6 +14,6 @@
 	>
 		<Loader2 class="h-3.5 w-3.5 animate-spin" />
 
-		<span>Reconnecting to the stream...</span>
+		<span>正在重新连接数据流...</span>
 	</div>
 {/if}

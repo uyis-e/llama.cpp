@@ -87,7 +87,7 @@
 				apiKeyState = 'error';
 
 				if (response.status === 401 || response.status === 403) {
-					apiKeyError = 'Invalid API key - please check and try again';
+					apiKeyError = 'API 密钥无效 - 请检查后重试';
 				} else {
 					apiKeyError = `Authentication failed (${response.status})`;
 				}
@@ -103,12 +103,12 @@
 
 			if (error instanceof Error) {
 				if (error.message.includes('fetch')) {
-					apiKeyError = 'Cannot connect to server - check if server is running';
+					apiKeyError = '无法连接到服务器 - 请检查服务器是否正在运行';
 				} else {
 					apiKeyError = error.message;
 				}
 			} else {
-				apiKeyError = 'Connection error - please try again';
+				apiKeyError = '连接错误 - 请重试';
 			}
 
 			// Reset to idle state after showing error (don't reload UI)
@@ -134,7 +134,7 @@
 				<AlertTriangle class="h-8 w-8 text-destructive" />
 			</div>
 
-			<h2 class="mb-2 text-xl font-semibold">Server Connection Error</h2>
+			<h2 class="mb-2 text-xl font-semibold">服务器连接错误</h2>
 
 			<p class="mb-4 text-sm text-muted-foreground">
 				{error}
@@ -153,7 +153,7 @@
 		{#if showApiKeyInput}
 			<div in:fly={{ delay: 200, duration: 300, y: 10 }} class="mb-4 space-y-3 text-left">
 				<div class="space-y-2">
-					<Label class="text-sm font-medium" for="api-key-input">API Key</Label>
+					<Label class="text-sm font-medium" for="api-key-input">API 密钥</Label>
 
 					<div class="relative">
 						<Input
@@ -167,7 +167,7 @@
 							disabled={apiKeyState === 'validating'}
 							id="api-key-input"
 							onkeydown={handleApiKeyKeydown}
-							placeholder="Enter your API key..."
+							placeholder="输入 API 密钥..."
 							type="password"
 						/>
 
@@ -264,13 +264,13 @@
 
 					<div class="mt-2 space-y-3 text-xs text-muted-foreground">
 						<div class="space-y-2">
-							<p class="mb-4 font-medium">Start the llama-server:</p>
+							<p class="mb-4 font-medium">启动 llama-server：</p>
 
 							<div class="rounded bg-muted/50 px-2 py-1 font-mono text-xs">
 								<p>llama-server -hf ggml-org/gemma-3-4b-it-GGUF</p>
 							</div>
 
-							<p>or</p>
+				<p>或</p>
 
 							<div class="rounded bg-muted/50 px-2 py-1 font-mono text-xs">
 								<p class="mt-1">llama-server -m locally-stored-model.gguf</p>
@@ -278,11 +278,11 @@
 						</div>
 
 						<ul class="list-disc space-y-1 pl-4">
-							<li>Check that the server is accessible at the correct URL</li>
+					<li>检查服务器是否可通过正确的 URL 访问</li>
 
-							<li>Verify your network connection</li>
+					<li>检查网络连接</li>
 
-							<li>Check server logs for any error messages</li>
+					<li>查看服务器日志中的错误信息</li>
 						</ul>
 					</div>
 				</details>

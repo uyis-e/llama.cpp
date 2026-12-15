@@ -62,9 +62,9 @@
 						<Plus />
 					</Empty.Media>
 
-					<Empty.Title>Add your first MCP server</Empty.Title>
+					<Empty.Title>添加第一个 MCP 服务器</Empty.Title>
 
-					<Empty.Description>Connect a remote MCP server by URL.</Empty.Description>
+					<Empty.Description>通过 URL 连接远程 MCP 服务器。</Empty.Description>
 				</Empty.Header>
 
 				<Empty.Content>
@@ -114,9 +114,9 @@
 							<Plus />
 						</Empty.Media>
 
-						<Empty.Title>Add another MCP server</Empty.Title>
+					<Empty.Title>添加另一个 MCP 服务器</Empty.Title>
 
-						<Empty.Description>Connect a remote MCP server by URL.</Empty.Description>
+					<Empty.Description>通过 URL 连接远程 MCP 服务器。</Empty.Description>
 					</Empty.Header>
 
 					<Empty.Content>

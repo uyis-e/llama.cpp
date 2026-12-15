@@ -38,7 +38,7 @@
 	{#snippet children(_meta, ctx)}
 		{#if ctx.isStreamingCall}
 			<div class="mb-2 flex items-center gap-2 text-xs text-muted-foreground/70">
-				<span>Input</span>
+				<span>输入</span>
 
 				{#if ctx.isStreaming}
 					<Loader2 class="h-3 w-3 animate-spin" />
@@ -67,7 +67,7 @@
 			{@const showInput = Boolean(section.toolArgs)}
 			{#if showInput}
 				<div class="mb-1.5 flex items-center gap-2 text-xs text-muted-foreground/70">
-					<span>Input</span>
+					<span>输入</span>
 				</div>
 
 				<SyntaxHighlightedCode
@@ -83,7 +83,7 @@
 					? 'mt-4 mb-1.5 flex items-center gap-2 text-xs text-muted-foreground/70'
 					: 'mb-1.5 flex items-center gap-2 text-xs text-muted-foreground/70'}
 			>
-				<span>Output</span>
+				<span>输出</span>
 
 				{#if ctx.isPending}
 					<Loader2 class="h-3 w-3 animate-spin" />
@@ -135,7 +135,7 @@
 					</div>
 				{/if}
 			{:else}
-				<div class="rounded bg-muted/20 p-2 text-xs text-muted-foreground/70 italic">No output</div>
+				<div class="rounded bg-muted/20 p-2 text-xs text-muted-foreground/70 italic">没有输出</div>
 			{/if}
 		{/if}
 	{/snippet}

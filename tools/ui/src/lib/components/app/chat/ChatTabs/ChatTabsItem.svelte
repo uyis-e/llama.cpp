@@ -81,7 +81,7 @@
 				{#snippet child({ props })}
 					<button
 						{...props}
-						aria-label="Stop generation"
+						aria-label="停止生成"
 						class="stop-button relative z-10 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-foreground"
 						onclick={(e) => handleActionClick(e, () => onStop?.(tab.id, e))}
 					>
@@ -97,7 +97,7 @@
 			</Tooltip.Trigger>
 
 			<Tooltip.Content>
-				<p>Stop generation</p>
+				<p>停止生成</p>
 			</Tooltip.Content>
 		</Tooltip.Root>
 	{/if}
@@ -115,7 +115,7 @@
 			{#snippet child({ props })}
 				<button
 					{...props}
-					aria-label="Close tab"
+				aria-label="关闭标签页"
 					class={cn(
 						'relative z-10 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground transition-opacity hover:bg-foreground/10 hover:text-foreground',
 						contentOpacity
@@ -128,7 +128,7 @@
 		</Tooltip.Trigger>
 
 		<Tooltip.Content>
-			<p>Close tab</p>
+			<p>关闭标签页</p>
 		</Tooltip.Content>
 	</Tooltip.Root>
 </div>

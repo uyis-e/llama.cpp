@@ -22,18 +22,18 @@
 	// destructive confirmations identically.
 	const COPY = {
 		[ModelDownloadConfirmAction.CANCEL]: {
-			cancelText: 'Keep downloading',
-			confirmText: 'Cancel download',
+			cancelText: '继续下载',
+			confirmText: '取消下载',
 			description: (name: string) =>
 				`This stops the download of ${name} and removes the partial files. Pause it instead to keep the progress.`,
-			title: 'Cancel download'
+			title: '取消下载'
 		},
 		[ModelDownloadConfirmAction.DELETE]: {
-			cancelText: 'Keep model',
-			confirmText: 'Delete',
+			cancelText: '保留模型',
+			confirmText: '删除',
 			description: (name: string) =>
 				`This permanently removes ${name} from disk. You can download it again later.`,
-			title: 'Delete model'
+			title: '删除模型'
 		}
 	} as const;
 

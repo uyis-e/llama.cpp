@@ -109,7 +109,7 @@
 		onSubmit={handleSubmit}
 		onUploadedFileRemove={handleUploadedFileRemove}
 		onValueChange={editCtx.setContent}
-		placeholder="Edit your message..."
+		placeholder="编辑消息..."
 		showAddButton={editCtx.messageRole === MessageRole.USER}
 		showModelSelector={editCtx.messageRole === MessageRole.USER}
 		value={editCtx.editedContent}
@@ -148,10 +148,10 @@
 	bind:open={showDiscardDialog}
 	cancelText="Keep editing"
 	confirmText="Discard"
-	description="You have unsaved changes. Are you sure you want to discard them?"
+	description="你有尚未保存的更改，确定要放弃吗？"
 	icon={AlertTriangle}
 	onCancel={() => (showDiscardDialog = false)}
 	onConfirm={editCtx.cancel}
-	title="Discard changes?"
+	title="放弃更改？"
 	variant="destructive"
 />

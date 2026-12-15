@@ -3,6 +3,8 @@ import {
 	PREFIX_FILE,
 	PREFIX_MIME,
 	PREFIX_SIZE,
+	LEGACY_PREFIX_MIME,
+	LEGACY_PREFIX_SIZE,
 	READ_MEDIA_SIZE_REGEX
 } from '$lib/constants/read-media';
 import type { AgenticSection } from '$lib/types';
@@ -41,12 +43,16 @@ export function parseReadMediaMeta(section: AgenticSection): ReadMediaMeta | nul
 		if (trimmed.startsWith(PREFIX_FILE)) {
 			path = trimmed.slice(PREFIX_FILE.length).trim();
 			fileName = path.split(FILE_PATH_SEPARATOR_REGEX).pop() ?? path;
-		} else if (trimmed.startsWith(PREFIX_SIZE)) {
-			const match = trimmed.match(READ_MEDIA_SIZE_REGEX);
+		} else if (trimmed.startsWith(PREFIX_SIZE) || trimmed.startsWith(LEGACY_PREFIX_SIZE)) {
+			const sizeLine = trimmed.startsWith(LEGACY_PREFIX_SIZE)
+				? trimmed.replace(LEGACY_PREFIX_SIZE, PREFIX_SIZE)
+				: trimmed;
+			const match = sizeLine.match(READ_MEDIA_SIZE_REGEX);
 
 			if (match) sizeBytes = Number(match[1]);
-		} else if (trimmed.startsWith(PREFIX_MIME)) {
-			mimeType = trimmed.slice(PREFIX_MIME.length).trim();
+		} else if (trimmed.startsWith(PREFIX_MIME) || trimmed.startsWith(LEGACY_PREFIX_MIME)) {
+			const mimePrefix = trimmed.startsWith(LEGACY_PREFIX_MIME) ? LEGACY_PREFIX_MIME : PREFIX_MIME;
+			mimeType = trimmed.slice(mimePrefix.length).trim();
 		}
 	}
 

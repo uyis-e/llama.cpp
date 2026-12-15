@@ -168,7 +168,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
 			);
 		} catch (error) {
 			console.error('Failed to bulk delete conversations:', error);
-			toast.error('Failed to delete conversations');
+			toast.error('删除对话失败');
 		}
 	}
 
@@ -184,7 +184,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
 			const exported = await this.getConversationsForExport(convIds);
 
 			if (exported.length === 0) {
-				toast.error('No conversations to export');
+				toast.error('没有可导出的对话');
 
 				return;
 			}
@@ -198,7 +198,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
 			);
 		} catch (error) {
 			console.error('Failed to bulk export conversations:', error);
-			toast.error('Failed to export conversations');
+			toast.error('导出对话失败');
 		}
 	}
 
@@ -232,7 +232,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
 			);
 		} catch (error) {
 			console.error('Failed to bulk toggle pin:', error);
-			toast.error('Failed to update pin state');
+			toast.error('更新置顶状态失败');
 		}
 	}
 
@@ -301,12 +301,12 @@ class ConversationsStore implements ConversationsPreferencesHost {
 			tabsStore.clear();
 			this.notifyConversationsDeleted(allIds);
 
-			toast.success('All conversations deleted');
+			toast.success('已删除所有对话');
 
 			await goto(ROUTES.START);
 		} catch (error) {
 			console.error('Failed to delete all conversations:', error);
-			toast.error('Failed to delete conversations');
+			toast.error('删除对话失败');
 		}
 	}
 
@@ -441,12 +441,12 @@ class ConversationsStore implements ConversationsPreferencesHost {
 
 			await goto(RouterService.chat(newConv.id));
 
-			toast.success('Conversation forked');
+			toast.success('已创建对话分支');
 
 			return newConv.id;
 		} catch (error) {
 			console.error('Failed to fork conversation:', error);
-			toast.error('Failed to fork conversation');
+			toast.error('创建对话分支失败');
 
 			return null;
 		}

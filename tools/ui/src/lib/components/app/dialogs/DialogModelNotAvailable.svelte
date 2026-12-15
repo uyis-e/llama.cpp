@@ -52,7 +52,7 @@
 
 			{#if availableModels.length > 0}
 				<div class="text-sm">
-					<p class="mb-2 font-medium text-muted-foreground">Select an available model:</p>
+					<p class="mb-2 font-medium text-muted-foreground">请选择可用模型：</p>
 
 					<div class="max-h-48 space-y-1 overflow-y-auto rounded-md border p-1">
 						{#each availableModels as model (model)}
@@ -74,7 +74,7 @@
 		</div>
 
 		<AlertDialog.Footer>
-			<AlertDialog.Action onclick={() => handleOpenChange(false)}>Cancel</AlertDialog.Action>
+			<AlertDialog.Action onclick={() => handleOpenChange(false)}>取消</AlertDialog.Action>
 		</AlertDialog.Footer>
 	</AlertDialog.Content>
 </AlertDialog.Root>

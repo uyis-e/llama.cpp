@@ -140,7 +140,7 @@
 			bind:value={searchQuery}
 			onClose={handleSearchModeDeactivate}
 			onKeyDown={(e) => e.key === 'Escape' && handleSearchModeDeactivate()}
-			placeholder="Search conversations..."
+			placeholder="搜索对话..."
 		/>
 	</div>
 {:else if isExpandedMode || isOnMobile}

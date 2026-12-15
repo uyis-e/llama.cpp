@@ -848,7 +848,7 @@
 
 					<div class="code-block-actions">
 						<ActionIconCopyToClipboard
-							ariaLabel="Diagram incomplete"
+							ariaLabel="图表尚未完成"
 							canCopy={false}
 							text={incompleteCodeBlock.code}
 						/>
@@ -856,7 +856,7 @@
 				</div>
 
 				<div class="mermaid-loading-placeholder">
-					<span class="mermaid-loading-text">Generating diagram...</span>
+					<span class="mermaid-loading-text">正在生成图表...</span>
 				</div>
 			</div>
 		{:else if streamingSvgCode !== null}
@@ -866,7 +866,7 @@
 
 					<div class="code-block-actions">
 						<ActionIconCopyToClipboard
-							ariaLabel="Diagram incomplete"
+							ariaLabel="图表尚未完成"
 							canCopy={false}
 							text={incompleteCodeBlock.code}
 						/>
@@ -881,7 +881,7 @@
 					</div>
 				{:else}
 					<div class="mermaid-loading-placeholder">
-						<span class="mermaid-loading-text">Rendering svg...</span>
+						<span class="mermaid-loading-text">正在渲染 SVG...</span>
 					</div>
 				{/if}
 			</div>

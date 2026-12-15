@@ -1,6 +1,7 @@
 import {
 	CWD_CHANGED_PREFIX,
 	CWD_CLEARED_TEXT,
+	LEGACY_CWD_CLEARED_TEXT,
 	CWD_LINK_REGEX,
 	FILE_URI_PREFIX,
 	HOME_TILDE,
@@ -75,7 +76,7 @@ export function formatCwdMessage(cwd: string, home: string | null): string {
 export function parseCwdMessage(content: string): CwdMessageInfo | null {
 	const trimmed = content.trim();
 
-	if (trimmed === CWD_CLEARED_TEXT) {
+	if (trimmed === CWD_CLEARED_TEXT || trimmed === LEGACY_CWD_CLEARED_TEXT) {
 		return { display: '', path: null };
 	}
 

@@ -11,10 +11,12 @@ export const READ_MEDIA_TOOL_NAME = BuiltInTool.BROWSER_READ_MEDIA;
 
 // header lines of the tool result, parsed back by the read_media renderer
 export const PREFIX_FILE = 'File: ';
-export const PREFIX_SIZE = 'Size: ';
-export const PREFIX_MIME = 'MIME: ';
+export const PREFIX_SIZE = '大小：';
+export const PREFIX_MIME = 'MIME 类型：';
+export const LEGACY_PREFIX_SIZE = 'Size: ';
+export const LEGACY_PREFIX_MIME = 'MIME: ';
 
-/** Byte count of the `Size: ` header line, e.g. `Size: 12345 bytes` -> capture group 1 is `12345`. */
+/** Byte count of the size header line; the parser also accepts older English conversation records. */
 export const READ_MEDIA_SIZE_REGEX = new RegExp(`^${PREFIX_SIZE}\\s*(\\d+)\\s*bytes`);
 
 /** Image extensions the tool accepts. The server decodes images with stb_image, which has no webp or tiff. */

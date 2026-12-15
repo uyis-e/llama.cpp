@@ -55,7 +55,7 @@
 	{open}
 	{section}
 	spinIconWhenActive
-	title="Runtime info"
+	title="运行时信息"
 >
 	{#snippet children(meta, _ctx)}
 		{#if meta?.errorMessage}

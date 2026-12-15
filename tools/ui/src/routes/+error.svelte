@@ -23,12 +23,12 @@
 </script>
 
 <svelte:head>
-	<title>Error {status} - {APP_NAME}</title>
+	<title>错误 {status} - {APP_NAME}</title>
 </svelte:head>
 
 {#if isApiKeyError}
 	<ServerErrorSplash
-		error={error?.message || 'Access denied - check server permissions'}
+		error={error?.message || '访问被拒绝 - 请检查服务器权限'}
 		onRetry={handleRetry}
 		showRetry={false}
 		showTroubleshooting={false}
@@ -56,10 +56,10 @@
 					</svg>
 				</div>
 
-				<h1 class="mb-2 text-2xl font-bold">Error {status}</h1>
+				<h1 class="mb-2 text-2xl font-bold">错误 {status}</h1>
 
 				<p class="text-muted-foreground">
-					{error?.message || 'Something went wrong'}
+					{error?.message || '出现了错误'}
 				</p>
 			</div>
 

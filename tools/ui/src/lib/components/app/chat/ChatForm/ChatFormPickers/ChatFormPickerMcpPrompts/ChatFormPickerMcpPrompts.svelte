@@ -143,7 +143,7 @@
 			onPromptLoadComplete?.(placeholderId, result);
 		} catch (error) {
 			const errorMessage =
-				error instanceof Error ? error.message : 'Unknown error executing prompt';
+				error instanceof Error ? error.message : '执行提示词时发生未知错误';
 
 			onPromptLoadError?.(placeholderId, errorMessage);
 		}
@@ -403,7 +403,7 @@
 	{:else}
 		<ChatFormPickerList
 			bind:searchQuery={internalSearchQuery}
-			emptyMessage="No MCP prompts available"
+			emptyMessage="没有可用的 MCP 提示词"
 			{isLoading}
 			itemKey={(prompt) => prompt.serverName + ':' + prompt.name}
 			items={filteredPrompts}

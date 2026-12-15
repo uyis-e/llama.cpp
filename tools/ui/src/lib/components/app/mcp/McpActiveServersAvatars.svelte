@@ -60,7 +60,7 @@
 			</Tooltip.Trigger>
 
 			<Tooltip.Content>
-				<p>MCP Servers</p>
+				<p>MCP 服务器</p>
 			</Tooltip.Content>
 		</Tooltip.Root>
 	</button>

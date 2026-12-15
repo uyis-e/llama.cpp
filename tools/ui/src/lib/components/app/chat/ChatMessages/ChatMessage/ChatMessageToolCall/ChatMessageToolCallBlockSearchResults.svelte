@@ -165,9 +165,9 @@
 		<div class="text-muted-foreground/70 flex items-center gap-2 py-1 text-xs italic">
 			<Loader2 class="h-3 w-3 animate-spin" />
 
-			<span>Searching...</span>
+			<span>正在搜索...</span>
 		</div>
 	{:else}
-		<div class="text-muted-foreground/70 py-1 text-xs italic">No results</div>
+		<div class="text-muted-foreground/70 py-1 text-xs italic">没有结果</div>
 	{/if}
 </CollapsibleContentBlock>

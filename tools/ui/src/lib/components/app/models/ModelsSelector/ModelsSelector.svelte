@@ -206,7 +206,7 @@
 				modelId={selectedOption.model}
 			/>
 		{:else}
-			<span class="min-w-0 font-medium">Select model</span>
+			<span class="min-w-0 font-medium">选择模型</span>
 		{/if}
 	</span>
 
@@ -263,7 +263,7 @@
 					modelId={displayModel}
 				/>
 
-				<span class="ml-2 text-xs whitespace-nowrap opacity-70">(not available)</span>
+				<span class="ml-2 text-xs whitespace-nowrap opacity-70">（不可用）</span>
 			</button>
 		{/if}
 
@@ -300,7 +300,7 @@
 			<MODEL_ICON class="h-3.5 w-3.5 shrink-0" />
 		</span>
 	{:else}
-		<span class="text-xs text-muted-foreground">No models yet.</span>
+		<span class="text-xs text-muted-foreground">暂无模型。</span>
 	{/if}
 {:else if ms.isMultiModel}
 	{#if isMobile}

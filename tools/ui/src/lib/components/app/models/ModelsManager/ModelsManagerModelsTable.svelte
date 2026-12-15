@@ -195,9 +195,9 @@
 	function sortTitle(key: ModelsTableSortKey, label: string): string {
 		const name = label.toLowerCase();
 
-		if (sortKey !== key) return `Sort by ${name}, lowest first`;
+		if (sortKey !== key) return `按${name}排序，升序`;
 
-		return sortAsc ? `Sort by ${name}, highest first` : `Stop sorting by ${name}`;
+		return sortAsc ? `按${name}排序，降序` : `停止按${name}排序`;
 	}
 
 	function handleFamilyKeydown(event: KeyboardEvent, toggle: () => void): void {
@@ -354,15 +354,15 @@
 	<div
 		class="{MODEL_ROW_GRID_CLASS} shrink-0 border-b border-border/30 px-2 pb-2 text-xs font-medium text-muted-foreground max-md:px-3 dark:border-border/20"
 	>
-		<span>{@render sortHeader(ModelsTableSortKey.NAME, 'Model')}</span>
+		<span>{@render sortHeader(ModelsTableSortKey.NAME, '模型')}</span>
 
 		<span class="text-right whitespace-nowrap max-md:hidden">
-			{@render sortHeader(ModelsTableSortKey.CONTEXT, 'Context')}
+			{@render sortHeader(ModelsTableSortKey.CONTEXT, '上下文')}
 		</span>
 
-		<span class="justify-self-center max-md:hidden">Status</span>
+		<span class="justify-self-center max-md:hidden">状态</span>
 
-		<span class="text-center max-md:hidden">Actions</span>
+		<span class="text-center max-md:hidden">操作</span>
 	</div>
 
 	<div class="mt-2 min-h-0 flex-1 overflow-y-auto">
@@ -424,12 +424,12 @@
 						<MODEL_ICON />
 					</Empty.Media>
 
-					<Empty.Title>{hasFilters ? 'No matching models' : 'No models yet'}</Empty.Title>
+					<Empty.Title>{hasFilters ? '没有匹配的模型' : '暂无模型'}</Empty.Title>
 
 					<Empty.Description>
 						{hasFilters
 							? 'Try a different search or clear the filters.'
-							: 'Models the server can run show up here.'}
+							: '服务器可运行的模型会显示在此处。'}
 					</Empty.Description>
 				</Empty.Header>
 			</Empty.Root>

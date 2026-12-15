@@ -37,7 +37,7 @@
 				if (cancelled) return;
 
 				if (!info) {
-					error = 'Model not found';
+					error = '未找到模型';
 
 					return;
 				}
@@ -51,7 +51,7 @@
 			} catch (err) {
 				if (cancelled) return;
 
-				error = err instanceof Error ? err.message : 'Failed to load model';
+				error = err instanceof Error ? err.message : '加载模型失败';
 			} finally {
 				if (!cancelled) loading = false;
 			}

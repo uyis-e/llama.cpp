@@ -160,7 +160,7 @@ class MCPStore implements McpHealthHost {
 			if (content) {
 				mcpResourceStore.updateAttachmentContent(attachment.id, content);
 			} else {
-				mcpResourceStore.updateAttachmentError(attachment.id, 'Failed to read resource');
+				mcpResourceStore.updateAttachmentError(attachment.id, '读取资源失败');
 			}
 		} catch (error) {
 			const message = error instanceof Error ? error.message : String(error);
@@ -1229,7 +1229,7 @@ class MCPStore implements McpHealthHost {
 		if (successCount === 0 && serverEntries.length > 0) {
 			this.updateState({
 				connectedServers: [],
-				error: 'All MCP server connections failed',
+				error: '所有 MCP 服务器连接均失败',
 				isInitializing: false,
 				toolCount: 0
 			});

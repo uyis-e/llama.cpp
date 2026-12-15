@@ -17,7 +17,7 @@
 
 <div class="code-block-actions">
 	<ActionIconCopyToClipboard
-		ariaLabel={disabled ? 'Code incomplete' : 'Copy code'}
+		ariaLabel={disabled ? '代码尚未完成' : '复制代码'}
 		canCopy={!disabled}
 		text={code}
 	/>
@@ -27,7 +27,7 @@
 			{disabled}
 			icon={Eye}
 			onclick={() => onPreview!(code, language)}
-			tooltip={disabled ? 'Code incomplete' : 'Preview code'}
+			tooltip={disabled ? '代码尚未完成' : '预览代码'}
 		/>
 	{/if}
 </div>

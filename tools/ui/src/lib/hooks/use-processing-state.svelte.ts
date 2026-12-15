@@ -107,7 +107,7 @@ export function useProcessingState(): UseProcessingStateReturn {
 					return `Processing (${processingState.progressPercent}%)`;
 				}
 
-				return 'Preparing response...';
+				return '正在准备回复...';
 			case 'generating':
 				return '';
 			default:

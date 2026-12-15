@@ -72,7 +72,7 @@
 				throw new Error('No PDF file available for conversion');
 			}
 		} catch (error) {
-			pdfImagesError = error instanceof Error ? error.message : 'Failed to load PDF images';
+			pdfImagesError = error instanceof Error ? error.message : 'PDF 图片加载失败';
 		} finally {
 			pdfImagesLoading = false;
 		}
@@ -117,7 +117,7 @@
 	<Alert.Root class="mb-4 max-w-4xl">
 		<Info class={ICON_CLASS_DEFAULT} />
 
-		<Alert.Title>Preview only</Alert.Title>
+		<Alert.Title>仅供预览</Alert.Title>
 
 		<Alert.Description>
 			<span class="inline-flex">
@@ -143,7 +143,7 @@
 				class="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-4 border-white border-t-transparent"
 			></div>
 
-			<p class="text-white/70">Converting PDF to images...</p>
+			<p class="text-white/70">正在将 PDF 转换为图片...</p>
 		</div>
 	</div>
 {:else if pdfImagesError}
@@ -151,16 +151,16 @@
 		<div class="text-center">
 			<FileText class="mx-auto mb-4 h-16 w-16 text-white/50" />
 
-			<p class="mb-4 text-white/70">Failed to load PDF images</p>
+			<p class="mb-4 text-white/70">PDF 图片加载失败</p>
 
 			<p class="text-sm text-white/50">{pdfImagesError}</p>
 		</div>
 	</div>
 {:else if pdfImages.length > 0}
 	{#each pdfImages as image, index (image)}
-		<p class="mb-2 text-sm text-white/50">Page {index + 1}</p>
+		<p class="mb-2 text-sm text-white/50">第 {index + 1} 页</p>
 
-		<img alt="PDF Page {index + 1}" class="mx-auto max-w-[85vw] rounded-lg shadow-lg" src={image} />
+		<img alt="PDF 第 {index + 1} 页" class="mx-auto max-w-[85vw] rounded-lg shadow-lg" src={image} />
 
 		<div class="h-4"></div>
 	{/each}
@@ -169,7 +169,7 @@
 		<div class="text-center">
 			<FileText class="mx-auto mb-4 h-16 w-16 text-white/50" />
 
-			<p class="text-white/70">No PDF pages available</p>
+			<p class="text-white/70">没有可用的 PDF 页面</p>
 		</div>
 	</div>
 {/if}

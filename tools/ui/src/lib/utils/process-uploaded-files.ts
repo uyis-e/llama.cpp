@@ -113,12 +113,12 @@ export async function processFilesToChatUploaded(
 				const currentConfig = settingsStore.config;
 
 				if (hasVisionSupport && !currentConfig.pdfAsImage) {
-					toast.info(`You can enable parsing PDF as images with vision models.`, {
+					toast.info(`你可以使用视觉模型启用 PDF 图片解析。`, {
 						action: {
 							label: 'Enable PDF as Images',
 							onClick: () => {
 								settingsStore.updateConfig(SETTINGS_KEYS.PDF_AS_IMAGE, true);
-								toast.success('PDF parsing as images enabled!', {
+								toast.success('已启用将 PDF 解析为图片！', {
 									duration: 3000
 								});
 							}

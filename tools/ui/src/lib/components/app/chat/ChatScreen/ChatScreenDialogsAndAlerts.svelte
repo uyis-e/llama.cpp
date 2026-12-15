@@ -26,13 +26,13 @@
 
 <DialogConfirmation
 	bind:open={showDeleteDialog}
-	cancelText="Cancel"
-	confirmText="Delete"
-	description="Are you sure you want to delete this conversation? This action cannot be undone and will permanently remove all messages in this conversation."
+	cancelText="取消"
+	confirmText="删除"
+	description="确定要删除此对话吗？此操作无法撤销，并会永久删除该对话中的所有消息。"
 	icon={Trash2}
 	onCancel={() => (showDeleteDialog = false)}
 	onConfirm={handleDeleteConfirm}
-	title="Delete Conversation"
+	title="删除对话"
 	variant="destructive"
 />
 

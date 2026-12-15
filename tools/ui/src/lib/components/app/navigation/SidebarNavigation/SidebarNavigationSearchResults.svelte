@@ -41,7 +41,7 @@
 	const hasQuery = $derived(searchQuery.trim().length > 0);
 	const showHeader = $derived(hasQuery && filteredConversations.length > 0);
 
-	const emptyMessage = $derived(hasQuery ? 'No results found' : 'Start typing to see results');
+	const emptyMessage = $derived(hasQuery ? '没有找到结果' : '输入内容以查看结果');
 </script>
 
 <div class="flex min-h-0 flex-1 flex-col gap-2 whitespace-nowrap {className}">

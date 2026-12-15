@@ -18,7 +18,7 @@
 				Your browser does not support the audio element.
 			</audio>
 		{:else}
-			<p class="mb-4 text-white/70">Audio preview not available</p>
+			<p class="mb-4 text-white/70">无法预览音频</p>
 		{/if}
 
 		<p class="text-sm text-white/50">{currentItem?.name || 'Audio'}</p>

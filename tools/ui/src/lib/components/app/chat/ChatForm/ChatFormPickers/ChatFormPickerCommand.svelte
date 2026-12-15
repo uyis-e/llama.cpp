@@ -101,7 +101,7 @@
 	srLabel="Open command picker"
 >
 	<ChatFormPickerList
-		emptyMessage="No matching command"
+		emptyMessage="没有匹配的命令"
 		isLoading={false}
 		itemKey={(command) => command.name}
 		items={filteredCommands}

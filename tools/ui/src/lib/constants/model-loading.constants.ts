@@ -2,9 +2,9 @@
  * Labels shown while a model loads, keyed by the stage reported on /models/sse.
  */
 export const MODEL_LOAD_STAGE_LABELS: Record<ApiModelLoadStage, string> = {
-	mmproj_model: 'Loading projector',
-	spec_model: 'Loading draft',
-	text_model: 'Loading weights'
+	mmproj_model: '正在加载投影模型',
+	spec_model: '正在加载草稿模型',
+	text_model: '正在加载模型权重'
 };
 
 /**

@@ -91,7 +91,7 @@
 </script>
 
 <div class="space-y-4">
-	<SearchInput bind:value={searchQuery} placeholder="Search conversations..." />
+	<SearchInput bind:value={searchQuery} placeholder="搜索对话..." />
 
 	<div class="flex items-center justify-between text-sm text-muted-foreground">
 		<span>
@@ -115,9 +115,9 @@
 							/>
 						</th>
 
-						<th class="p-3 text-left text-sm font-medium">Conversation Name</th>
+						<th class="p-3 text-left text-sm font-medium">对话名称</th>
 
-						<th class="w-32 p-3 text-left text-sm font-medium">Messages</th>
+						<th class="w-32 p-3 text-left text-sm font-medium">消息</th>
 					</tr>
 				</thead>
 
@@ -155,7 +155,7 @@
 								</td>
 
 								<td class="p-3 text-sm">
-									<div class="max-w-68 truncate" title={conv.name || 'Untitled conversation'}>
+								<div class="max-w-68 truncate" title={conv.name || '未命名对话'}>
 										{conv.name || 'Untitled conversation'}
 									</div>
 								</td>
@@ -172,10 +172,10 @@
 	</div>
 
 	<div class="flex justify-end gap-2">
-		<Button onclick={handleCancel} variant="outline">Cancel</Button>
+		<Button onclick={handleCancel} variant="outline">取消</Button>
 
 		<Button disabled={selectedIds.size === 0} onclick={handleConfirm}>
-			{mode === 'export' ? 'Export' : 'Import'} ({selectedIds.size})
+			{mode === 'export' ? '导出' : '导入'} ({selectedIds.size})
 		</Button>
 	</div>
 </div>

@@ -34,7 +34,7 @@
 				onclick={onMicClick}
 				type="button"
 			>
-				<span class="sr-only">{isRecording ? 'Stop recording' : 'Start recording'}</span>
+				<span class="sr-only">{isRecording ? '停止录音' : '开始录音'}</span>
 
 				{#if isRecording}
 					<Square class="{ICON_CLASS_DEFAULT} animate-pulse fill-white" />
@@ -46,7 +46,7 @@
 
 		{#if !hasAudioModality}
 			<Tooltip.Content>
-				<p>Current model does not support audio</p>
+				<p>当前模型不支持音频</p>
 			</Tooltip.Content>
 		{/if}
 	</Tooltip.Root>

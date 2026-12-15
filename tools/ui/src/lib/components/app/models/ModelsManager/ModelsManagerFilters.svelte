@@ -35,7 +35,7 @@
 	}: Props = $props();
 
 	const CONTEXT_STEPS: { label: string; value: number }[] = [
-		{ label: 'Any context', value: 0 },
+		{ label: '任意上下文长度', value: 0 },
 		{ label: '8K or more', value: 8192 },
 		{ label: '32K or more', value: 32768 },
 		{ label: '128K or more', value: 131_072 },
@@ -105,7 +105,7 @@
 		value={String(contextLimit)}
 	>
 		<Select.Trigger class={FILTER_TRIGGER_CLASS} size="sm">
-			<span class="text-muted-foreground">Context:</span>
+			<span class="text-muted-foreground">上下文：</span>
 
 			{contextLabel}
 		</Select.Trigger>

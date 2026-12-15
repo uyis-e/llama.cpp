@@ -108,13 +108,13 @@
 
 					{#if isCustomRealTime}
 						<button
-							aria-label="Reset to default"
+							aria-label="恢复默认值"
 							class="absolute top-1/2 right-2 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded transition-colors hover:bg-muted"
 							onclick={() => {
 								settingsStore.resetParameterToServerDefault(field.key);
 								onConfigChange(field.key, '');
 							}}
-							title="Reset to default"
+							title="恢复默认值"
 							type="button"
 						>
 							<RotateCcw class="h-3 w-3" />
@@ -220,13 +220,13 @@
 
 						{#if isCustomRealTime}
 							<button
-								aria-label="Reset to default"
+								aria-label="恢复默认值"
 								class="absolute top-1/2 right-8 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded transition-colors hover:bg-muted"
 								onclick={() => {
 									settingsStore.resetParameterToServerDefault(field.key);
 									onConfigChange(field.key, '');
 								}}
-								title="Reset to default"
+								title="恢复默认值"
 								type="button"
 							>
 								<RotateCcw class="h-3 w-3" />

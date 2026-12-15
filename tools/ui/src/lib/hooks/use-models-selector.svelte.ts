@@ -112,7 +112,7 @@ export function useModelsSelector(opts: UseModelsSelectorOptions): UseModelsSele
 	const isEmpty = $derived(
 		filteredOptions.length === 0 && favoriteItems.length === 0 && loadedItems.length === 0
 	);
-	const emptyMessage = $derived(searchTerm ? 'No models found.' : 'No models yet.');
+	const emptyMessage = $derived(searchTerm ? '没有找到模型。' : '暂无模型。');
 
 	onMount(() => {
 		modelsStore.fetch().catch((error) => {

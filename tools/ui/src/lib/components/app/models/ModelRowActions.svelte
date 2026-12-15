@@ -34,7 +34,7 @@
 				deviceStore.isMobile
 					? uiStore.openModelInformation(option)
 					: uiStore.openModelsManager(option.id)}
-			tooltip="Manage model"
+			tooltip="管理模型"
 			tooltipAsTitle
 		/>
 	</span>
@@ -47,7 +47,7 @@
 					icon={Heart}
 					iconSize="h-4 w-4"
 					onclick={() => modelsStore.toggleFavorite(option.model)}
-					tooltip="Remove from favorites"
+					tooltip="取消收藏"
 					tooltipAsTitle
 				/>
 			</span>
@@ -58,7 +58,7 @@
 					icon={HeartOff}
 					iconSize="h-4 w-4"
 					onclick={() => modelsStore.toggleFavorite(option.model)}
-					tooltip="Remove from favorites"
+					tooltip="取消收藏"
 					tooltipAsTitle
 				/>
 			</span>
@@ -70,7 +70,7 @@
 				icon={Heart}
 				iconSize="h-4 w-4"
 				onclick={() => modelsStore.toggleFavorite(option.model)}
-				tooltip="Add to favorites"
+				tooltip="添加到收藏"
 				tooltipAsTitle
 			/>
 		</span>

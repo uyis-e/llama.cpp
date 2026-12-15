@@ -279,19 +279,19 @@
 						{#if execShellExitStatus.timedOut}
 							<AlertTriangle class="h-3 w-3" />
 
-							<span>timed out</span>
+							<span>已超时</span>
 
 							<span class="exit-sep">&middot;</span>
 
-							<span>exit {execShellExitStatus.code}</span>
+							<span>退出代码 {execShellExitStatus.code}</span>
 						{:else if execShellExitStatus.code === 0}
 							<Check class="h-3 w-3" />
 
-							<span>exit 0</span>
+							<span>退出代码 0</span>
 						{:else}
 							<XCircle class="h-3 w-3" />
 
-							<span>exit {execShellExitStatus.code}</span>
+							<span>退出代码 {execShellExitStatus.code}</span>
 						{/if}
 					</div>
 				{/if}

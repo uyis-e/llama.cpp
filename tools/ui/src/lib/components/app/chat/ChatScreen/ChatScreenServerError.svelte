@@ -18,7 +18,7 @@
 			{/if}
 
 			<Alert.Title class="flex items-center justify-between">
-				<span>{isLoadingModel ? 'Loading model' : 'Server unavailable'}</span>
+				<span>{isLoadingModel ? '正在加载模型' : '服务器不可用'}</span>
 
 				{#if !isLoadingModel}
 					<button

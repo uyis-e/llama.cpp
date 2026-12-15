@@ -19,14 +19,14 @@
 
 	let {
 		children,
-		emptyMessage = 'No items found',
+		emptyMessage = '没有找到项目',
 		footer,
 		isEmpty = false,
 		onOpenChange,
 		onSearchChange,
 		onSearchKeyDown,
 		open = $bindable(false),
-		placeholder = 'Search models...',
+		placeholder = '搜索模型...',
 		searchTerm = ''
 	}: Props = $props();
 </script>

@@ -16,7 +16,7 @@
 	{/snippet}
 
 	{#snippet actions()}
-		<Button onclick={() => onDecision(true)} size="sm">Continue</Button>
+		<Button onclick={() => onDecision(true)} size="sm">继续</Button>
 
 		<Button
 			class="text-destructive hover:text-destructive"

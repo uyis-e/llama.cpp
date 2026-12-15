@@ -42,7 +42,7 @@
 </script>
 
 <div
-	aria-label="Context usage"
+	aria-label="上下文用量"
 	class="flex h-5 w-5 cursor-default items-center justify-center max-md:h-6 max-md:w-6"
 	data-context-gauge-trigger
 	onclick={gaugeTriggerClick}

@@ -26,7 +26,7 @@
  *   <DropdownMenu.Content class="pt-0">
  *     <DropdownMenuSearchable
  *       bind:searchValue
- *       placeholder="Search..."
+ *       placeholder="搜索..."
  *       isEmpty={filteredItems.length === 0}
  *     >
  *       {#each items as item}<Item {item} />{/each}
@@ -56,8 +56,8 @@ export { default as DropdownMenuSearchable } from './DropdownMenuSearchable.svel
  *   triggerIcon={MoreHorizontal}
  *   triggerTooltip="More actions"
  *   actions={[
- *     { icon: Edit, label: 'Edit', onclick: handleEdit },
- *     { icon: Trash, label: 'Delete', onclick: handleDelete, variant: 'destructive' }
+ *     { icon: Edit, label: '编辑', onclick: handleEdit },
+ *     { icon: Trash, label: '删除', onclick: handleDelete, variant: 'destructive' }
  *   ]}
  * />
  * ```

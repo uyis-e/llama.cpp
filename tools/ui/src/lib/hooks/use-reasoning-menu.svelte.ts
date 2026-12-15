@@ -91,7 +91,7 @@ export function useReasoningMenu(): UseReasoningMenuReturn {
 			return thinkingEnabled;
 		},
 		tokenLabel(level: ReasoningEffortLevel): string | null {
-			if (level.value === ReasoningEffort.DEFAULT) return 'Model default';
+		if (level.value === ReasoningEffort.DEFAULT) return '模型默认';
 
 			const tokens = REASONING_EFFORT_TOKENS[level.value];
 

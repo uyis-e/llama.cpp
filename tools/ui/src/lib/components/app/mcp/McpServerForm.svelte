@@ -43,7 +43,7 @@
 		headers,
 		id = 'server',
 		name = '',
-		namePlaceholder = 'Name reported by the server',
+		namePlaceholder = '服务器报告的名称',
 		onHeadersChange,
 		onNameChange,
 		onUrlChange,
@@ -141,7 +141,7 @@
 <div class="grid gap-2">
 	<div class="mb-4">
 		<label class="mb-2 block text-xs font-medium select-none" for="server-url-{id}">
-			Server URL <span class="text-destructive">*</span>
+			服务器 URL <span class="text-destructive">*</span>
 		</label>
 
 		<Input
@@ -161,7 +161,7 @@
 
 	<div class="mb-4">
 		<label class="mb-2 block text-xs font-medium select-none" for="server-name-{id}">
-			Display name
+			显示名称
 		</label>
 
 		<Input
@@ -182,7 +182,7 @@
 		/>
 
 		<span class="text-xs text-muted-foreground">
-			Authorization{#if required}
+			授权{#if required}
 				<span class="text-destructive">*</span>{/if}
 		</span>
 	</label>
@@ -195,7 +195,7 @@
 				class="pl-16"
 				id="bearer-token-{id}"
 				oninput={(e) => updateBearerToken(e.currentTarget.value)}
-				placeholder="Paste token here"
+				placeholder="在此粘贴令牌"
 				type="password"
 				value={bearerToken}
 			/>
@@ -209,19 +209,19 @@
 	{/if}
 
 	<KeyValuePairs
-		addButtonLabel="Add"
+		addButtonLabel="添加"
 		class="mt-3"
-		emptyMessage="No custom headers configured."
-		keyPlaceholder="Header name"
+		emptyMessage="未配置自定义请求头。"
+		keyPlaceholder="请求头名称"
 		onPairsChange={(pairs) => {
 			const auth = headerPairs.find(ownedByBearerUi);
 
 			updateHeaderPairs(auth ? [...pairs, auth] : pairs);
 		}}
 		pairs={headerPairs.filter((p) => !ownedByBearerUi(p))}
-		sectionLabel="Custom Headers"
+		sectionLabel="自定义请求头"
 		sectionLabelOptional
-		valuePlaceholder="Value"
+		valuePlaceholder="值"
 	/>
 
 	{#if !isWebSocket && onUseProxyChange}
@@ -241,16 +241,16 @@
 			/>
 
 			<span>
-				<span class="text-xs text-muted-foreground">Use llama-server proxy</span>
+				<span class="text-xs text-muted-foreground">使用 llama-server 代理</span>
 
 				<br />
 
 				{#if !mcpStore.isProxyAvailable}
 					<span class="inline-flex gap-0.75 text-xs text-muted-foreground/60"
-						>(Run <pre>llama-server</pre>
-						with
+						>（运行 <pre>llama-server</pre>
+						并启用
 						<pre>{CLI_FLAGS.MCP_PROXY}</pre>
-						flag)</span
+						参数）</span
 					>
 				{/if}
 			</span>

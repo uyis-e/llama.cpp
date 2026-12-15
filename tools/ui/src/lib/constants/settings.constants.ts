@@ -64,13 +64,13 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 		settings: [
 			{
 				defaultValue: ColorMode.SYSTEM,
-				help: 'Choose the color theme for the interface. You can choose between System (follows your device settings), Light, or Dark.',
+				help: '选择界面配色主题：跟随系统、浅色或深色。',
 				key: SETTINGS_KEYS.THEME,
-				label: 'Theme',
+				label: '主题',
 				options: [
-					{ icon: Monitor, label: 'System', value: ColorMode.SYSTEM },
-					{ icon: Sun, label: 'Light', value: ColorMode.LIGHT },
-					{ icon: Moon, label: 'Dark', value: ColorMode.DARK }
+					{ icon: Monitor, label: '跟随系统', value: ColorMode.SYSTEM },
+					{ icon: Sun, label: '浅色', value: ColorMode.LIGHT },
+					{ icon: Moon, label: '深色', value: ColorMode.DARK }
 				],
 				type: SettingsFieldType.SELECT
 			},
@@ -84,77 +84,77 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: '',
-				help: 'The starting message that defines how model should behave.',
+				help: '用于设定模型行为的初始提示词。',
 				key: SETTINGS_KEYS.SYSTEM_MESSAGE,
-				label: 'System Message',
+				label: '系统提示词',
 				type: SettingsFieldType.TEXTAREA
 			},
 			{
 				defaultValue: true,
-				help: 'Display the system message at the top of each conversation.',
+				help: '在每个对话顶部显示系统提示词。',
 				key: SETTINGS_KEYS.SHOW_SYSTEM_MESSAGE,
-				label: 'Show system message',
+				label: '显示系统提示词',
 				standaloneField: false,
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: 2500,
-				help: 'On pasting long text, it will be converted to a file. You can control the file length by setting the value of this parameter. Value 0 means disable.',
+				help: '粘贴较长文本时会将其转换为文件。可在此设置触发转换的长度，设为 0 表示禁用。',
 				key: SETTINGS_KEYS.PASTE_LONG_TEXT_TO_FILE_LEN,
-				label: 'Paste long text to file length',
+				label: '粘贴长文本转文件的长度阈值',
 				type: SettingsFieldType.INPUT
 			},
 			{
 				defaultValue: true,
-				help: 'Use Enter to send messages and Shift + Enter for new lines. When disabled, use Ctrl/Cmd + Enter.',
+				help: '使用 Enter 发送消息，使用 Shift + Enter 换行。禁用后请使用 Ctrl/Cmd + Enter 发送。',
 				key: SETTINGS_KEYS.SEND_ON_ENTER,
-				label: 'Send message on Enter',
+				label: '按 Enter 发送消息',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: true,
-				help: 'Automatically show microphone button instead of send button when textarea is empty for models with audio modality support.',
+				help: '当支持音频的模型输入框为空时，自动显示麦克风按钮而不是发送按钮。',
 				key: SETTINGS_KEYS.AUTO_MIC_ON_EMPTY,
-				label: 'Show microphone on empty input',
+				label: '输入框为空时显示麦克风按钮',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Enable "Continue" button for assistant messages, including reasoning models.',
+				help: '为助手消息显示“继续”按钮，包括思考型模型的消息。',
 				isExperimental: true,
 				key: SETTINGS_KEYS.ENABLE_CONTINUE_GENERATION,
-				label: 'Enable "Continue" button',
+				label: '启用“继续”按钮',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Show the Discover Models sidebar action to browse and download HuggingFace GGUF models. Turns the Hugging Face Hub API on while it is enabled. Only available in router mode.',
+				help: '在侧边栏显示“模型发现”，以浏览并下载 Hugging Face GGUF 模型。启用时会开启 Hugging Face Hub API。仅路由器模式可用。',
 				key: SETTINGS_KEYS.ENABLE_DISCOVER_MODELS,
-				label: 'Enable Discover Models',
+				label: '启用模型发现',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Fetch model display data (avatars, context length, chat template) and everything in the Discover Models view from the Hugging Face Hub API. Locked on while Discover Models is enabled; can be turned on alone for just the display data.',
+				help: '从 Hugging Face Hub API 获取模型展示信息（头像、上下文长度、聊天模板）及“模型发现”页面内容。启用“模型发现”时此项会保持开启；也可单独开启以获取展示信息。',
 				key: SETTINGS_KEYS.USE_HUGGING_FACE_HUB,
-				label: 'Use the Hugging Face Hub API',
+				label: '使用 Hugging Face Hub API',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: true,
-				help: 'Choose how conversation titles are generated. The first non-empty line uses a fast deterministic rule; the LLM option uses a model-generated title from the first message exchange.',
+				help: '选择对话标题的生成方式。使用第一条非空行会快速生成固定标题；大语言模型选项则根据首轮对话生成标题。',
 				key: SETTINGS_KEYS.TITLE_GENERATION_USE_FIRST_LINE,
-				label: 'Conversation title',
+				label: '对话标题',
 				radioOptions: [
 					{
 						key: SETTINGS_KEYS.TITLE_GENERATION_USE_FIRST_LINE,
-						label: 'Use first non-empty line for the conversation title',
+						label: '使用第一条非空行作为对话标题',
 						value: 'firstLine'
 					},
 					{
 						isExperimental: true,
 						key: SETTINGS_KEYS.TITLE_GENERATION_USE_LLM,
-						label: 'Generate title with LLM',
+						label: '使用大语言模型生成标题',
 						value: 'llm'
 					}
 				],
@@ -163,38 +163,38 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			{
 				defaultValue: TITLE_GENERATION.DEFAULT_PROMPT,
 				dependsOn: SETTINGS_KEYS.TITLE_GENERATION_USE_LLM,
-				help: 'Optional template for the title generation prompt. Use {{USER}} for the user message and {{ASSISTANT}} for the assistant message.',
+				help: '标题生成提示词模板（可选）。使用 {{USER}} 表示用户消息，使用 {{ASSISTANT}} 表示助手消息。',
 				key: SETTINGS_KEYS.TITLE_GENERATION_PROMPT,
-				label: 'LLM title generation prompt',
+				label: '大语言模型标题生成提示词',
 				type: SettingsFieldType.TEXTAREA
 			},
 			{
 				defaultValue: false,
-				help: 'Counterpart of the conversation title radio; stored and synced without a dedicated UI field.',
+				help: '与对话标题选项对应；此值会保存并同步，但没有单独的界面设置项。',
 				key: SETTINGS_KEYS.TITLE_GENERATION_USE_LLM,
-				label: 'Generate title with LLM',
+				label: '使用大语言模型生成标题',
 				standaloneField: false,
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'When copying a message with text attachments, combine them into a single plain text string instead of a special format that can be pasted back as attachments.',
+				help: '复制带有文本附件的消息时，将附件合并为纯文本，而不使用可重新粘贴为附件的特殊格式。',
 				key: SETTINGS_KEYS.COPY_TEXT_ATTACHMENTS_AS_PLAIN_TEXT,
-				label: 'Copy text attachments as plain text',
+				label: '将文本附件作为纯文本复制',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Parse PDF as image instead of text. Automatically falls back to text processing for non-vision models.',
+				help: '将 PDF 解析为图片而不是文本。对于不支持视觉的模型，会自动改用文本处理。',
 				key: SETTINGS_KEYS.PDF_AS_IMAGE,
-				label: 'Parse PDF as image',
+				label: '将 PDF 解析为图片',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: 0,
-				help: 'Images larger than this will be resized before sending to server. Set to 0 to disable.',
+				help: '发送到服务器前会缩小超过此分辨率的图片。设为 0 可禁用。',
 				key: SETTINGS_KEYS.MAX_IMAGE_RESOLUTION,
-				label: 'Maximum image resolution (megapixels)',
+				label: '图片最大分辨率（百万像素）',
 				type: SettingsFieldType.INPUT
 			}
 		],
@@ -207,136 +207,136 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 		settings: [
 			{
 				defaultValue: true,
-				help: 'Display generation statistics (tokens/second, token count, duration) below each assistant message.',
+				help: '在每条助手消息下方显示生成统计信息（每秒令牌数、令牌数、耗时）。',
 				key: SETTINGS_KEYS.SHOW_MESSAGE_STATS,
-				label: 'Show message generation statistics',
+				label: '显示消息生成统计信息',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
 				dependsOn: SETTINGS_KEYS.SHOW_MESSAGE_STATS,
-				help: 'Display per-turn statistics (tokens, duration) under each turn in agentic responses. Shown only when "Show message generation statistics" is enabled.',
+				help: '在智能体回复的每一轮下方显示统计信息（令牌数、耗时）。仅在启用“显示消息生成统计信息”时显示。',
 				key: SETTINGS_KEYS.SHOW_AGENTIC_TURN_STATS,
-				label: 'Show statistics for individual agentic turns',
+				label: '显示每个智能体轮次的统计信息',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: true,
-				help: 'Expand thought process by default when generating messages.',
+				help: '生成消息时默认展开思考过程。',
 				key: SETTINGS_KEYS.SHOW_THOUGHT_IN_PROGRESS,
-				label: 'Show thought in progress',
+				label: '默认展开思考过程',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: true,
-				help: 'Expand tool call details while the call is being generated and executed, and collapse them again once its result is in. Mirrors "Show thought in progress". Tool calls you expand or collapse by hand keep your choice.',
+				help: '生成和执行工具调用时展开详情，完成后自动收起。此项与“默认展开思考过程”类似。手动展开或收起的工具调用会保留你的选择。',
 				key: SETTINGS_KEYS.SHOW_TOOL_CALL_IN_PROGRESS,
-				label: 'Show tool call in progress',
+				label: '生成期间展开工具调用详情',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Keep tool call details expanded after completion. Takes precedence over "Show tool call in progress", which only covers the in-flight phases.',
+				help: '工具调用完成后仍保持详情展开。此项优先于只在执行期间生效的“生成期间展开工具调用详情”。',
 				key: SETTINGS_KEYS.ALWAYS_SHOW_TOOL_CALL_CONTENT,
-				label: 'Always show tool call content',
+				label: '始终展开工具调用内容',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: true,
-				help: 'Render user messages using markdown formatting in the chat. Turn this off to keep a message exactly as typed; @-mention badges show either way.',
+				help: '在对话中使用 Markdown 格式渲染用户消息。关闭后会按原样显示消息；@ 提及标签始终会显示。',
 				key: SETTINGS_KEYS.RENDER_USER_CONTENT_AS_MARKDOWN,
-				label: 'Render user content as Markdown',
+				label: '将用户消息渲染为 Markdown',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: true,
-				help: 'Render the reasoning/thinking block content as formatted Markdown instead of plain text.',
+				help: '将思考内容渲染为格式化的 Markdown，而不是纯文本。',
 				key: SETTINGS_KEYS.RENDER_THINKING_AS_MARKDOWN,
-				label: 'Render thinking as Markdown',
+				label: '将思考内容渲染为 Markdown',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Always display code blocks at their full natural height, overriding any height limits.',
+				help: '始终以完整高度显示代码块，不受高度限制影响。',
 				key: SETTINGS_KEYS.FULL_HEIGHT_CODE_BLOCKS,
-				label: 'Use full height code blocks',
+				label: '代码块始终显示完整高度',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Disable automatic scrolling while messages stream so you can control the viewport position manually.',
+				help: '消息生成期间禁用自动滚动，以便手动控制视口位置。',
 				key: SETTINGS_KEYS.DISABLE_AUTO_SCROLL,
-				label: 'Disable automatic scroll',
+				label: '禁用自动滚动',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Always keep the sidebar visible on desktop instead of auto-hiding it.',
+				help: '在桌面端始终显示侧边栏，不自动隐藏。',
 				key: SETTINGS_KEYS.ALWAYS_SHOW_SIDEBAR_ON_DESKTOP,
-				label: 'Always show sidebar on desktop',
+				label: '在桌面端始终显示侧边栏',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: true,
-				help: 'Show open chats as browser-style tabs above the conversation, one per open chat. When disabled, only one chat is shown at a time.',
+				help: '在对话上方以浏览器标签页形式显示已打开的对话。禁用后一次只显示一个对话。',
 				key: SETTINGS_KEYS.CONVERSATION_TABS,
-				label: 'Conversation tabs',
+				label: '对话标签页',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Display full raw model identifiers (e.g. "ggml-org/GLM-4.7-Flash-GGUF:Q8_0") instead of parsed names with badges.',
+				help: '显示完整的原始模型标识符（例如 "ggml-org/GLM-4.7-Flash-GGUF:Q8_0"），而不是解析后的名称和标签。',
 				key: SETTINGS_KEYS.SHOW_RAW_MODEL_NAMES,
-				label: 'Show raw model names',
+				label: '显示原始模型名称',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: true,
-				help: 'Display quantization badges (e.g. Q8_0, Q4_K_M) next to model names throughout the interface.',
+				help: '在界面各处的模型名称旁显示量化标签（例如 Q8_0、Q4_K_M）。',
 				key: SETTINGS_KEYS.SHOW_MODEL_QUANTIZATION,
-				label: 'Show model quantization information',
+				label: '显示模型量化信息',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: true,
-				help: 'Display model tags (e.g. "vision", "reasoning") next to model names throughout the interface.',
+				help: '在界面各处的模型名称旁显示模型标签（例如“视觉”“思考”）。',
 				key: SETTINGS_KEYS.SHOW_MODEL_TAGS,
-				label: 'Show model tags',
+				label: '显示模型标签',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Show the modality and capability icons (vision, audio, reasoning, tools) on the models selector rows.',
+				help: '在模型选择器列表中显示模态和能力图标（视觉、音频、思考、工具）。',
 				key: SETTINGS_KEYS.SHOW_MODEL_CAPABILITIES_IN_SELECTOR,
-				label: 'Show model modalities & capabilities in models selector',
+				label: '在模型选择器中显示模态和能力',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: true,
-				help: 'Display the organization name alongside model names in the model selector, in the trigger and in the model rows.',
+				help: '在模型选择器按钮和模型列表中，于模型名称旁显示组织名称。',
 				key: SETTINGS_KEYS.SHOW_MODEL_ORG_NAME,
-				label: 'Show organization name in model selector',
+				label: '在模型选择器中显示组织名称',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Display the current build version in the bottom-right corner of the interface.',
+				help: '在界面右下角显示当前构建版本。',
 				key: SETTINGS_KEYS.SHOW_BUILD_VERSION,
-				label: 'Show build version information',
+				label: '显示构建版本信息',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Display the full file system path inside file and folder @-mention badges instead of just the file or folder name.',
+				help: '在文件和文件夹的 @ 提及标签中显示完整路径，而不只显示名称。',
 				key: SETTINGS_KEYS.SHOW_FULL_PATH_IN_MENTIONS,
-				label: 'Show full path in mentions',
+				label: '在提及标签中显示完整路径',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: true,
-				help: 'Group models into families (e.g. "Qwen") in the model picker and the models manager. Turn it off to list every model on its own.',
+				help: '在模型选择器和模型管理器中按系列分组（例如 Qwen）。关闭后会单独列出每个模型。',
 				key: SETTINGS_KEYS.GROUP_MODELS_BY_FAMILY,
-				label: 'Group models by family',
+				label: '按系列分组模型',
 				type: SettingsFieldType.CHECKBOX
 			}
 		],
@@ -349,9 +349,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 		settings: [
 			{
 				defaultValue: '[]',
-				help: 'Configure MCP servers as a JSON list. Use the form in the MCP Client settings section to edit.',
+				help: '以 JSON 列表配置 MCP 服务器。请在 MCP 客户端设置区域使用表单编辑。',
 				key: SETTINGS_KEYS.MCP_SERVERS,
-				label: 'MCP servers',
+				label: 'MCP 服务器',
 				standaloneField: false,
 				type: SettingsFieldType.INPUT
 			}
@@ -365,26 +365,26 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 		settings: [
 			{
 				defaultValue: DEFAULT_AGENTIC_CONFIG.maxTurns,
-				help: 'Maximum number of tool execution cycles before stopping (prevents infinite loops).',
+				help: '停止前允许的最大工具执行轮数（用于防止无限循环）。',
 				isPositiveInteger: true,
 				key: SETTINGS_KEYS.AGENTIC_MAX_TURNS,
-				label: 'Agentic turns',
+				label: '智能体轮数',
 				type: SettingsFieldType.INPUT
 			},
 			{
 				defaultValue: DEFAULT_MCP_CONFIG.requestTimeoutSeconds,
-				help: 'Timeout for individual MCP tool calls.',
+				help: '单次 MCP 工具调用的超时时间。',
 				isPositiveInteger: true,
 				key: SETTINGS_KEYS.MCP_REQUEST_TIMEOUT_SECONDS,
-				label: 'MCP request timeout (seconds)',
+				label: 'MCP 请求超时（秒）',
 				type: SettingsFieldType.INPUT
 			},
 			{
 				defaultValue: FILE_GLOB_SEARCH_PICKERS.DEFAULT_SEARCH_DEPTH,
-				help: 'How many directory levels below the working directory the @-mention file search descends. Larger values surface deeply nested files but take longer on large trees.',
+				help: '@ 提及文件搜索会向工作目录下方递归的层级数。数值越大越容易找到深层文件，但在大型目录中耗时更久。',
 				isPositiveInteger: true,
 				key: SETTINGS_KEYS.MENTION_SEARCH_MAX_DEPTH,
-				label: 'Mention search depth',
+				label: '提及搜索深度',
 				max: FILE_GLOB_SEARCH_PICKERS.MAX_SEARCH_DEPTH,
 				min: 1,
 				placeholder: `${FILE_GLOB_SEARCH_PICKERS.DEFAULT_SEARCH_DEPTH}`,
@@ -407,9 +407,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 		settings: [
 			{
 				defaultValue: undefined,
-				help: 'Controls the randomness of the generated text by affecting the probability distribution of the output tokens. Higher = more random, lower = more focused.',
+				help: '通过调整输出令牌的概率分布控制文本生成的随机性。数值越高越随机，越低越集中。',
 				key: SETTINGS_KEYS.TEMPERATURE,
-				label: 'Temperature',
+				label: '温度',
 				sync: {
 					paramType: SyncableParameterType.NUMBER,
 					serverKey: SETTINGS_KEYS.TEMPERATURE
@@ -418,9 +418,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'Addon for the temperature sampler. The added value to the range of dynamic temperature, which adjusts probabilities by entropy of tokens.',
+				help: '温度采样器的附加参数。此值会增加动态温度范围，动态温度会根据令牌熵调整概率。',
 				key: SETTINGS_KEYS.DYNATEMP_RANGE,
-				label: 'Dynamic temperature range',
+				label: '动态温度范围',
 				sync: {
 					paramType: SyncableParameterType.NUMBER,
 					serverKey: SETTINGS_KEYS.DYNATEMP_RANGE
@@ -429,9 +429,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'Addon for the temperature sampler. Smoothes out the probability redistribution based on the most probable token.',
+				help: '温度采样器的附加参数。根据概率最高的令牌平滑概率重新分配。',
 				key: SETTINGS_KEYS.DYNATEMP_EXPONENT,
-				label: 'Dynamic temperature exponent',
+				label: '动态温度指数',
 				sync: {
 					paramType: SyncableParameterType.NUMBER,
 					serverKey: SETTINGS_KEYS.DYNATEMP_EXPONENT
@@ -440,7 +440,7 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'Keeps only k top tokens.',
+				help: '仅保留概率最高的 k 个令牌。',
 				key: SETTINGS_KEYS.TOP_K,
 				label: 'Top K',
 				sync: { paramType: SyncableParameterType.NUMBER, serverKey: SETTINGS_KEYS.TOP_K },
@@ -448,7 +448,7 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'Limits tokens to those that together have a cumulative probability of at least p',
+				help: '仅保留累计概率达到 p 的令牌。',
 				key: SETTINGS_KEYS.TOP_P,
 				label: 'Top P',
 				sync: { paramType: SyncableParameterType.NUMBER, serverKey: SETTINGS_KEYS.TOP_P },
@@ -456,7 +456,7 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'Limits tokens based on the minimum probability for a token to be considered, relative to the probability of the most likely token.',
+				help: '根据令牌相对于最高概率令牌的最低概率阈值筛选令牌。',
 				key: SETTINGS_KEYS.MIN_P,
 				label: 'Min P',
 				sync: { paramType: SyncableParameterType.NUMBER, serverKey: SETTINGS_KEYS.MIN_P },
@@ -464,9 +464,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'XTC sampler cuts out top tokens; this parameter controls the chance of cutting tokens at all. 0 disables XTC.',
+				help: 'XTC 采样器会移除高概率令牌；此参数控制触发移除的概率。设为 0 可禁用 XTC。',
 				key: SETTINGS_KEYS.XTC_PROBABILITY,
-				label: 'XTC probability',
+				label: 'XTC 概率',
 				sync: {
 					paramType: SyncableParameterType.NUMBER,
 					serverKey: SETTINGS_KEYS.XTC_PROBABILITY
@@ -475,9 +475,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'XTC sampler cuts out top tokens; this parameter controls the token probability that is required to cut that token.',
+				help: 'XTC 采样器会移除高概率令牌；此参数设定触发移除所需的令牌概率。',
 				key: SETTINGS_KEYS.XTC_THRESHOLD,
-				label: 'XTC threshold',
+				label: 'XTC 阈值',
 				sync: {
 					paramType: SyncableParameterType.NUMBER,
 					serverKey: SETTINGS_KEYS.XTC_THRESHOLD
@@ -486,17 +486,17 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'Sorts and limits tokens based on the difference between log-probability and entropy.',
+				help: '根据对数概率与熵的差值对令牌排序并筛选。',
 				key: SETTINGS_KEYS.TYP_P,
-				label: 'Typical P',
+				label: '典型采样概率',
 				sync: { paramType: SyncableParameterType.NUMBER, serverKey: SETTINGS_KEYS.TYP_P },
 				type: SettingsFieldType.INPUT
 			},
 			{
 				defaultValue: undefined,
-				help: 'The maximum number of token per output. Use -1 for infinite (no limit).',
+				help: '每次输出的最大令牌数。设为 -1 表示不限制。',
 				key: SETTINGS_KEYS.MAX_TOKENS,
-				label: 'Max tokens',
+				label: '最大令牌数',
 				sync: {
 					paramType: SyncableParameterType.NUMBER,
 					serverKey: SETTINGS_KEYS.MAX_TOKENS
@@ -505,24 +505,24 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: '',
-				help: 'The order at which samplers are applied, in simplified way. Default is "top_k;typ_p;top_p;min_p;temperature": top_k->typ_p->top_p->min_p->temperature',
+				help: '采样器的应用顺序。默认值为 "top_k;typ_p;top_p;min_p;temperature"：top_k -> typ_p -> top_p -> min_p -> temperature。',
 				key: SETTINGS_KEYS.SAMPLERS,
-				label: 'Samplers',
+				label: '采样器',
 				sync: { paramType: SyncableParameterType.STRING, serverKey: SETTINGS_KEYS.SAMPLERS },
 				type: SettingsFieldType.INPUT
 			},
 			{
 				defaultValue: false,
-				help: 'Enable backend-based samplers. When enabled, supported samplers run on the accelerator backend for faster sampling.',
+				help: '启用基于后端的采样器。开启后，受支持的采样器会在加速器后端运行，以提高采样速度。',
 				key: SETTINGS_KEYS.BACKEND_SAMPLING,
-				label: 'Backend sampling',
+				label: '后端采样',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: undefined,
-				help: 'Last n tokens to consider for penalizing repetition',
+				help: '用于重复惩罚的最近 n 个令牌数。',
 				key: SETTINGS_KEYS.REPEAT_LAST_N,
-				label: 'Repeat last N',
+				label: '重复惩罚最近 N 个令牌',
 				sync: {
 					paramType: SyncableParameterType.NUMBER,
 					serverKey: SETTINGS_KEYS.REPEAT_LAST_N
@@ -531,9 +531,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'Controls the repetition of token sequences in the generated text',
+				help: '控制生成文本中令牌序列的重复程度。',
 				key: SETTINGS_KEYS.REPEAT_PENALTY,
-				label: 'Repeat penalty',
+				label: '重复惩罚',
 				sync: {
 					paramType: SyncableParameterType.NUMBER,
 					serverKey: SETTINGS_KEYS.REPEAT_PENALTY
@@ -542,9 +542,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'Limits tokens based on whether they appear in the output or not.',
+				help: '根据令牌是否已出现在输出中进行筛选。',
 				key: SETTINGS_KEYS.PRESENCE_PENALTY,
-				label: 'Presence penalty',
+				label: '存在惩罚',
 				sync: {
 					paramType: SyncableParameterType.NUMBER,
 					serverKey: SETTINGS_KEYS.PRESENCE_PENALTY
@@ -553,9 +553,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'Limits tokens based on how often they appear in the output.',
+				help: '根据令牌在输出中出现的频率进行筛选。',
 				key: SETTINGS_KEYS.FREQUENCY_PENALTY,
-				label: 'Frequency penalty',
+				label: '频率惩罚',
 				sync: {
 					paramType: SyncableParameterType.NUMBER,
 					serverKey: SETTINGS_KEYS.FREQUENCY_PENALTY
@@ -564,9 +564,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'DRY sampling reduces repetition in generated text even across long contexts. This parameter sets the DRY sampling multiplier.',
+				help: 'DRY 采样可减少生成文本中的重复，即使上下文很长也有效。此参数设置 DRY 采样倍数。',
 				key: SETTINGS_KEYS.DRY_MULTIPLIER,
-				label: 'DRY multiplier',
+				label: 'DRY 倍数',
 				sync: {
 					paramType: SyncableParameterType.NUMBER,
 					serverKey: SETTINGS_KEYS.DRY_MULTIPLIER
@@ -575,17 +575,17 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'DRY sampling reduces repetition in generated text even across long contexts. This parameter sets the DRY sampling base value.',
+				help: 'DRY 采样可减少生成文本中的重复，即使上下文很长也有效。此参数设置 DRY 采样基数。',
 				key: SETTINGS_KEYS.DRY_BASE,
-				label: 'DRY base',
+				label: 'DRY 基数',
 				sync: { paramType: SyncableParameterType.NUMBER, serverKey: SETTINGS_KEYS.DRY_BASE },
 				type: SettingsFieldType.INPUT
 			},
 			{
 				defaultValue: undefined,
-				help: 'DRY sampling reduces repetition in generated text even across long contexts. This parameter sets the allowed length for DRY sampling.',
+				help: 'DRY 采样可减少生成文本中的重复，即使上下文很长也有效。此参数设置 DRY 采样允许的长度。',
 				key: SETTINGS_KEYS.DRY_ALLOWED_LENGTH,
-				label: 'DRY allowed length',
+				label: 'DRY 允许长度',
 				sync: {
 					paramType: SyncableParameterType.NUMBER,
 					serverKey: SETTINGS_KEYS.DRY_ALLOWED_LENGTH
@@ -594,9 +594,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 			},
 			{
 				defaultValue: undefined,
-				help: 'DRY sampling reduces repetition in generated text even across long contexts. This parameter sets DRY penalty for the last n tokens.',
+				help: 'DRY 采样可减少生成文本中的重复，即使上下文很长也有效。此参数设置最近 n 个令牌的 DRY 惩罚。',
 				key: SETTINGS_KEYS.DRY_PENALTY_LAST_N,
-				label: 'DRY penalty last N',
+				label: 'DRY 惩罚最近 N 个令牌',
 				sync: {
 					paramType: SyncableParameterType.NUMBER,
 					serverKey: SETTINGS_KEYS.DRY_PENALTY_LAST_N
@@ -613,59 +613,59 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
 		settings: [
 			{
 				defaultValue: false,
-				help: 'After each response, re-submit the conversation to pre-fill the server KV cache. Makes the next turn faster since the prompt is already encoded while you read the response.',
+				help: '每次回复后重新提交对话以预填充服务器 KV 缓存。阅读回复时提示词已完成编码，因此下一轮响应会更快。',
 				key: SETTINGS_KEYS.PRE_ENCODE_CONVERSATION,
-				label: 'Pre-fill KV cache after response',
+				label: '回复后预填充 KV 缓存',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Send reasoning_format=none so the server returns thinking tokens inline instead of extracting them into a separate field.',
+				help: '发送 reasoning_format=none，让服务器以内联形式返回思考令牌，而不是将其提取到单独字段中。',
 				key: SETTINGS_KEYS.DISABLE_REASONING_PARSING,
-				label: 'Disable reasoning content parsing',
+				label: '禁用思考内容解析',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Strip thinking from previous messages before sending. When off, thinking is sent back via the reasoning_content field so the model sees its own chain-of-thought across turns.',
+				help: '发送前移除先前消息中的思考内容。关闭后，思考内容会通过 reasoning_content 字段发回，让模型在多轮对话中看到自己的推理过程。',
 				key: SETTINGS_KEYS.EXCLUDE_REASONING_FROM_CONTEXT,
-				label: 'Exclude reasoning from context',
+				label: '从上下文中排除思考内容',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Show toggle button to display messages as plain text instead of Markdown-formatted content',
+				help: '显示切换按钮，以纯文本而非 Markdown 格式显示消息。',
 				key: SETTINGS_KEYS.SHOW_RAW_OUTPUT_SWITCH,
-				label: 'Enable raw output toggle',
+				label: '启用原始输出切换',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
-				help: 'Expose a run_javascript tool to the model. Code runs in a Web Worker inside a sandboxed iframe with an opaque origin, isolated from the WebUI and its API, with a hard timeout.',
+				help: '向模型提供 run_javascript 工具。代码会在沙盒 iframe 的 Web Worker 中运行，使用不透明源，与 Web 界面及其 API 隔离，并受强制超时限制。',
 				key: SETTINGS_KEYS.JS_SANDBOX_ENABLED,
-				label: 'JavaScript sandbox tool',
+				label: 'JavaScript 沙盒工具',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: false,
 				dependsOn: SETTINGS_KEYS.JS_SANDBOX_ENABLED,
-				help: 'Pre-load nerdamer in the sandbox for symbolic computation: simplify, diff, integrate, solve, and more. Requires "JavaScript sandbox tool" to be enabled.',
+				help: '在沙盒中预加载 nerdamer 以执行符号计算，包括化简、求导、积分和求解等。需要启用“JavaScript 沙盒工具”。',
 				key: SETTINGS_KEYS.SYMBOLIC_MATH_ENABLED,
-				label: 'Symbolic math (nerdamer)',
+				label: '符号数学（nerdamer）',
 				type: SettingsFieldType.CHECKBOX
 			},
 			{
 				defaultValue: '',
-				help: 'Custom JSON parameters to send to the API. Must be valid JSON format.',
+				help: '发送到 API 的自定义 JSON 参数，必须符合 JSON 格式。',
 				key: SETTINGS_KEYS.CUSTOM_JSON,
-				label: 'Custom JSON',
+				label: '自定义 JSON',
 				type: SettingsFieldType.TEXTAREA
 			},
 			{
 				defaultValue: '',
-				help: 'CSS injected into the page at runtime. Set it here, or ship it server side via the --ui-config customCss field.',
+				help: '运行时注入页面的 CSS。可在此设置，也可通过服务器端的 --ui-config customCss 字段提供。',
 				key: SETTINGS_KEYS.CUSTOM_CSS,
-				label: 'Custom CSS',
+				label: '自定义 CSS',
 				type: SettingsFieldType.TEXTAREA
 			}
 		],

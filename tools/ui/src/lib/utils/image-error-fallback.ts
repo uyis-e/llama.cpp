@@ -4,7 +4,7 @@
  */
 export function getImageErrorFallbackHtml(src: string): string {
 	return `<div class="image-error-content">
-		<span>Image cannot be displayed</span>
-		<a href="${src}" target="_blank" rel="noopener noreferrer">(open link)</a>
+		<span>无法显示图片</span>
+		<a href="${src}" target="_blank" rel="noopener noreferrer">（打开链接）</a>
 	</div>`;
 }

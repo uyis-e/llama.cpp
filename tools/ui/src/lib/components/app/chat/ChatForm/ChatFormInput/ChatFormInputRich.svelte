@@ -41,7 +41,7 @@
 		onInput,
 		onKeydown,
 		onPaste,
-		placeholder = 'Ask anything...',
+		placeholder = '请输入内容...',
 		value = $bindable('')
 	}: Props = $props();
 

@@ -70,7 +70,7 @@
 		if (attachment?.type === AttachmentType.PDF) {
 			const pdfAttachment = attachment as DatabaseMessageExtraPdfFile;
 
-			return pdfAttachment.processedAsImages ? 'Sent as Image' : 'Sent as Text';
+			return pdfAttachment.processedAsImages ? '已作为图片发送' : '已作为文本发送';
 		}
 
 		return null;
@@ -101,7 +101,7 @@
 	<div
 		class="absolute top-2 right-2 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
 	>
-		<ActionIcon icon={X} onclick={() => onRemove?.(id)} stopPropagationOnClick tooltip="Remove" />
+		<ActionIcon icon={X} onclick={() => onRemove?.(id)} stopPropagationOnClick tooltip="移除" />
 	</div>
 {/snippet}
 

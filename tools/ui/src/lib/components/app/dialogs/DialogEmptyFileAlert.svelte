@@ -32,7 +32,7 @@
 
 		<div class="space-y-3 text-sm">
 			<div class="rounded-lg bg-muted p-3">
-				<div class="mb-2 font-medium">Empty Files:</div>
+				<div class="mb-2 font-medium">空文件：</div>
 
 				<ul class="list-inside list-disc space-y-1 text-muted-foreground">
 					{#each emptyFiles as fileName (fileName)}
@@ -42,20 +42,20 @@
 			</div>
 
 			<div>
-				<div class="mb-2 font-medium">What happened:</div>
+				<div class="mb-2 font-medium">发生了什么：</div>
 
 				<ul class="list-inside list-disc space-y-1 text-muted-foreground">
-					<li>Empty files cannot be processed or sent to the AI model</li>
+					<li>空文件无法处理，也无法发送给 AI 模型</li>
 
-					<li>These files have been automatically removed from your attachments</li>
+					<li>这些文件已从附件中自动移除</li>
 
-					<li>You can try uploading files with content instead</li>
+					<li>请尝试上传包含内容的文件</li>
 				</ul>
 			</div>
 		</div>
 
 		<AlertDialog.Footer>
-			<AlertDialog.Action onclick={() => handleOpenChange(false)}>Got it</AlertDialog.Action>
+			<AlertDialog.Action onclick={() => handleOpenChange(false)}>知道了</AlertDialog.Action>
 		</AlertDialog.Footer>
 	</AlertDialog.Content>
 </AlertDialog.Root>

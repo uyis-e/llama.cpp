@@ -38,7 +38,7 @@
 		>
 			<XIcon />
 
-			<span class="sr-only">Close</span>
+			<span class="sr-only">关闭</span>
 		</DialogPrimitive.Close>
 	{/if}
 </div>

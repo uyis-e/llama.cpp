@@ -91,7 +91,7 @@
 			)}
 		/>
 
-		<span class="sr-only">Toggle content</span>
+		<span class="sr-only">展开或收起内容</span>
 	</Collapsible.Trigger>
 
 	<Collapsible.Content>

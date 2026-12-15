@@ -98,7 +98,7 @@ export { default as DialogExportSettings } from './DialogExportSettings.svelte';
  * ```svelte
  * <DialogConfirmation
  *   bind:open={showDelete}
- *   title="Delete conversation?"
+ *   title="删除对话？"
  *   description="This action cannot be undone."
  *   variant="destructive"
  *   onConfirm={handleDelete}
@@ -125,7 +125,7 @@ export { default as DialogConfirmDownload } from './DialogConfirmDownload.svelte
  * Modal dialog for renaming a conversation. Replaces the prior
  * `window.prompt()`-based flow with a styled, accessible AlertDialog
  * containing an editable input. Triggered from the sidebar conversation
- * item's "Edit" action.
+ * item's "编辑" action.
  *
  * **Architecture:**
  * - Uses ShadCN AlertDialog
@@ -289,7 +289,7 @@ export { default as DialogChatError } from './DialogChatError.svelte';
  * - FileX icon indicating file error
  * - List of empty file names in monospace font
  * - Explanation of what happened and why
- * - Single "Got it" dismiss button
+ * - Single "知道了" dismiss button
  *
  * @example
  * ```svelte
@@ -318,7 +318,7 @@ export { default as DialogEmptyFileAlert } from './DialogEmptyFileAlert.svelte';
  * - File name in monospace with contextual error messages
  * - Summary of supported file types for the current model
  * - Scrollable content area for large error lists
- * - Single "Got it" dismiss button
+ * - Single "知道了" dismiss button
  *
  * @example
  * ```svelte

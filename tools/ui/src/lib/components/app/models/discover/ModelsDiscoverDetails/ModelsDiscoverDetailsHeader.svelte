@@ -61,7 +61,7 @@
 						<span class="truncate text-xs text-muted-foreground">{baseModels.join(', ')}</span>
 
 						<a
-							aria-label="View base model on HuggingFace"
+							aria-label="在 Hugging Face 查看基础模型"
 							class="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
 							href={HuggingFaceService.getModelUrl(baseModels[0])}
 							rel="noopener noreferrer"

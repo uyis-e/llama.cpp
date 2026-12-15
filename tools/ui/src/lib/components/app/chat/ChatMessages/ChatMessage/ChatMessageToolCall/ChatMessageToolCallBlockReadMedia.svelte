@@ -46,7 +46,7 @@
 <ToolCallBlock {isStreaming} meta={readMediaMeta} {onToggle} {open} {section}>
 	{#snippet titleSnippet()}
 		<span class="flex min-w-0 flex-wrap items-baseline gap-x-1">
-			<span class="shrink-0 text-muted-foreground">Read media</span>
+			<span class="shrink-0 text-muted-foreground">读取媒体</span>
 
 			<span class="min-w-0 overflow-x-auto font-mono">{readMediaMeta?.fileName}</span>
 		</span>
@@ -82,11 +82,11 @@
 			{#if readMediaMeta?.sizeBytes || readMediaMeta?.mimeType}
 				<div class="mt-2 flex gap-4 text-xs text-muted-foreground">
 					{#if readMediaMeta?.sizeBytes}
-						<span>Size: {readMediaMeta.sizeBytes} bytes</span>
+						<span>大小：{readMediaMeta.sizeBytes} 字节</span>
 					{/if}
 
 					{#if readMediaMeta?.mimeType}
-						<span>MIME: {readMediaMeta.mimeType}</span>
+						<span>MIME 类型：{readMediaMeta.mimeType}</span>
 					{/if}
 				</div>
 			{/if}

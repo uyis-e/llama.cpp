@@ -351,7 +351,7 @@
 				tabindex="0"
 			>
 				<ActionIcon
-					ariaLabel={uiStore.isSidebarExpanded ? 'Go to start' : 'Expand navigation'}
+					ariaLabel={uiStore.isSidebarExpanded ? '返回首页' : '展开导航栏'}
 					class="{uiStore.isSidebarExpanded
 						? 'bg-muted! md:bg-foreground/5!'
 						: 'bg-transparent!'} md:h-9 md:w-9 h-10 w-10 rounded-full md:hover:bg-foreground/10! pointer-events-auto"
@@ -377,13 +377,13 @@
 						: ''}"
 				>
 					<ActionIcon
-						ariaLabel="Collapse navigation"
+						ariaLabel="折叠导航栏"
 						class="backdrop-blur-none md:h-9 md:w-9 h-10 w-10 rounded-full mr-1 max-md:-mr-1 max-md:-mt-1 hover:bg-accent!"
 						icon={deviceStore.isMobile ? X : PanelLeftClose}
 						iconSize="h-4 w-4"
 						onclick={toggleExpandedMode}
 						size="lg"
-						tooltip="Close Sidebar"
+						tooltip="关闭侧边栏"
 						tooltipSide={TooltipSide.LEFT}
 					/>
 				</div>

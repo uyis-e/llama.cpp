@@ -20,16 +20,16 @@
 </script>
 
 <svelte:head>
-	<title>Models - {APP_NAME}</title>
+	<title>模型 - {APP_NAME}</title>
 </svelte:head>
 
 <div class="mx-auto flex h-[100dvh] w-full max-w-7xl flex-col gap-6 px-4 pt-12 md:px-8 md:pt-6">
 	<div class="flex items-start gap-4">
 		<div class="flex min-w-0 flex-col gap-1">
-			<h1 class="text-2xl font-semibold tracking-tight">Models</h1>
+			<h1 class="text-2xl font-semibold tracking-tight">模型</h1>
 
 			<p class="text-sm text-muted-foreground">
-				Load, configure and remove the models this server can run.
+				加载、配置和移除此服务器可运行的模型。
 			</p>
 		</div>
 
@@ -42,7 +42,7 @@
 			>
 				<DISCOVER_ICON class="h-3.5 w-3.5" />
 
-				Discover Models
+				发现模型
 			</Button>
 		{/if}
 	</div>

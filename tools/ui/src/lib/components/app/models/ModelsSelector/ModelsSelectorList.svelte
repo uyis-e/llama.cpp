@@ -171,7 +171,7 @@
 {#if loaded.length > 0}
 	<ModelsSection
 		count={loaded.length}
-		label="Loaded models"
+		label="已加载模型"
 		persistKey="loaded"
 		revealChevronOnHover
 		sticky
@@ -188,7 +188,7 @@
 
 {#if favorites.length > 0}
 	<!-- Favorites come first; the sections below skip them -->
-	<ModelsSection label="Favorites" persistKey="favorites" revealChevronOnHover sticky>
+	<ModelsSection label="收藏" persistKey="favorites" revealChevronOnHover sticky>
 		{#snippet icon()}
 			<Heart class="h-3.5 w-3.5 shrink-0" />
 		{/snippet}
@@ -200,7 +200,7 @@
 {/if}
 
 {#if downloadEntries.length > 0}
-	<p class={headerClass} style={headerStyle}>Downloading</p>
+	<p class={headerClass} style={headerStyle}>正在下载</p>
 
 	{#each downloadEntries as entry (entry.repoWithTag)}
 		<ModelsSelectorDownloadItem
@@ -224,7 +224,7 @@
 {/snippet}
 
 {#if groups.available.length > 0}
-	<ModelsSection label="Local models" persistKey={LOCAL_BACKEND_ID} revealChevronOnHover sticky>
+	<ModelsSection label="本地模型" persistKey={LOCAL_BACKEND_ID} revealChevronOnHover sticky>
 		{#snippet icon()}
 			<Logo class="shrink-0" style="--size: 0.875rem" />
 		{/snippet}

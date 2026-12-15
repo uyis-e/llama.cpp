@@ -133,10 +133,10 @@
 		}
 
 		if (!fileSearchEnabled) {
-			return 'File search is disabled - enable "Search files" in Settings > Tools to use @-mentions';
+			return '文件搜索已关闭 - 请在“设置 > 工具”中启用“搜索文件”以使用 @ 提及';
 		}
 
-		return searchError ? `Search failed - ${searchError}` : 'No matching files or folders';
+		return searchError ? `搜索失败 - ${searchError}` : '没有匹配的文件或文件夹';
 	});
 
 	const showTooltip = $derived(!deviceStore.isMobile);
@@ -211,7 +211,7 @@
 		class="pointer-events-none absolute inset-0 opacity-0"
 		tabindex={-1}
 	>
-		<span class="sr-only">Open file mention picker</span>
+		<span class="sr-only">打开文件提及选择器</span>
 	</Popover.Trigger>
 
 	<Popover.Content
